@@ -1,5 +1,5 @@
 name: SimplyMines
-version: '1.2.3'
+version: '${version}'
 main: me.simplyran.simplymines.SimplyMines
 api-version: '1.21'
 soft-depend:
@@ -7,6 +7,8 @@ soft-depend:
   - ItemsAdder
   - PlaceholderAPI
   - CraftEngine
+  - Vault
+  - Multiverse-Core
 
 libraries:
   - com.zaxxer:HikariCP:5.1.0
@@ -21,6 +23,95 @@ commands:
     description: SimplyMines
 
 permissions:
+  simplymines.*:
+    description: Every SimplyMines permission
+    default: op
+    children:
+      simplymines.admin: true
+      simplymines.select: true
+      simplymines.tool: true
+      simplymines.create: true
+      simplymines.edit: true
+      simplymines.reset: true
+      simplymines.move: true
+      simplymines.rename: true
+      simplymines.save: true
+      simplymines.setteleport: true
+      simplymines.teleport: true
+      simplymines.enable: true
+      simplymines.disable: true
+      simplymines.delete: true
+      simplymines.reload: true
+      simplymines.version: true
+      simplymines.update-notify: true
+      simplymines.item: true
+      simplymines.stats: true
+      simplymines.stats.others: true
+      simplymines.simulate: true
+      simplymines.regen: true
+  simplymines.admin:
+    description: Opens the mine menus (/sm, /sm edit) and the global mining menus
+    default: op
+  simplymines.select:
+    description: Use the selection wand to mark mine corners
+    default: op
+  simplymines.tool:
+    description: Toggle the selection wand
+    default: op
+  simplymines.create:
+    description: Create mines
+    default: op
+  simplymines.reset:
+    description: Force-reset mines
+    default: op
+  simplymines.move:
+    description: Move a mine to a new selection
+    default: op
+  simplymines.rename:
+    description: Rename mines
+    default: op
+  simplymines.save:
+    description: Force-save mines
+    default: op
+  simplymines.setteleport:
+    description: Set a mine's teleport point
+    default: op
+  simplymines.teleport:
+    description: Teleport to mines (also simplymines.teleport.<mine> per mine)
+    default: op
+  simplymines.enable:
+    description: Enable mines
+    default: op
+  simplymines.disable:
+    description: Disable mines
+    default: op
+  simplymines.delete:
+    description: Delete mines
+    default: op
+  simplymines.reload:
+    description: Reload config, profiles, tools and mines
+    default: op
+  simplymines.version:
+    description: Show the version and check for updates
+    default: op
+  simplymines.update-notify:
+    description: Get told in chat when an update is available
+    default: op
+  simplymines.item:
+    description: Set mining stats on held items (/sm item)
+    default: op
+  simplymines.stats:
+    description: See your own mining stats (/sm stats)
+    default: true
+  simplymines.stats.others:
+    description: See other players' mining stats
+    default: op
+  simplymines.simulate:
+    description: Simulate a block's drops (/sm simulate)
+    default: op
+  simplymines.regen:
+    description: Restore or clear pending block regenerations (/sm regen)
+    default: op
   sm.use.autopickup:
     description: Drops go straight into the inventory in mines with Auto Pickup enabled
     default: true

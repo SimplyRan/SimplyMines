@@ -2,10 +2,12 @@ package me.simplyran.simplymines.placeholders;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import me.simplyran.simplymines.managers.MineManager;
+import me.simplyran.simplymines.mining.MiningModule;
+import me.simplyran.simplymines.mining.MiningSession;
+import me.simplyran.simplymines.stats.MiningStat;
 import me.simplyran.simplymines.objects.BasicMine;
 import me.simplyran.simplymines.requirements.reset.impl.TimeResetRequirement;
 import me.simplyran.simplymines.utils.TimeUtils;
-import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -25,6 +27,14 @@ import java.util.List;
  *   %simplymines_<mine>_enabled%              -> "true" / "false"
  *   %simplymines_<mine>_status%               -> "Enabled" / "Disabled" (nice display text)
  *   %simplymines_<mine>_warndistance%         -> configured warn distance
+ *   %simplymines_<mine>_percent_left%         -> percentage of the mine's blocks still standing
+ *   %simplymines_<mine>_blocks_left%          -> blocks still standing
+ *   %simplymines_<mine>_blocks_broken%        -> blocks mined since the last reset
+ *   %simplymines_<mine>_blocks_count%         -> mineable blocks after a reset
+ *   %simplymines_<mine>_regenerating%         -> blocks waiting to regenerate
+ * Player mining stats:
+ *   %simplymines_stat_<stat>%                 -> mining_speed, breaking_power, mining_fortune, mining_spread, tool_type, ...
+ *   %simplymines_mining_progress%             -> % of the block the player is mining right now
  * Player-relative (no mine name needed, based on the player's current location):
  *   %simplymines_currentmine%                 -> name of the mine the player is standing in, or "None"
  *   %simplymines_currentmine_timeleft%        -> seconds until that mine resets, or "" if not in one
@@ -39,13 +49,27 @@ public class MinePlaceholder extends PlaceholderExpansion {
     // Longest suffix first so "timeleft_formatted"/"timeleft_hms" match before the shorter "timeleft".
     private static final List<String> SUB_PLACEHOLDER_SUFFIXES = List.of(
             "timeleft_formatted", "timeleft_hms", "blocks_broken", "blocks_count",
-            "warndistance", "precent_left", "resettime", "timeleft", "enabled", "status"
+            "warndistance", "percent_left", "precent_left", "blocks_left", "regenerating", "resettime", "timeleft", "enabled", "status"
     );
 
     private final MineManager mineManager;
+    private final MiningModule mining;
 
-    public MinePlaceholder(@NotNull MineManager mineManager) {
+    public MinePlaceholder(@NotNull MineManager mineManager, @NotNull MiningModule mining) {
         this.mineManager = mineManager;
+        this.mining = mining;
+    }
+
+    /** stat_<id> (the player's mining stats) and mining_progress (the block they are mining). */
+    @Nullable
+    private String playerStat(OfflinePlayer offlinePlayer, String params) {
+        if (!(offlinePlayer instanceof Player player) || !player.isOnline()) return "";
+        if (params.equalsIgnoreCase("mining_progress")) {
+            MiningSession session = mining.getSessions().activeSession(player);
+            return session == null ? "0" : String.valueOf((int) Math.floor(session.fraction() * 100));
+        }
+        MiningStat stat = MiningStat.byId(params.substring("stat_".length()));
+        return stat == null ? null : mining.getStats().calculate(player).display(stat);
     }
 
     @Override
@@ -78,6 +102,11 @@ public class MinePlaceholder extends PlaceholderExpansion {
 
         if (params.equalsIgnoreCase("count")) {
             return String.valueOf(mineManager.getMines().size());
+        }
+
+        String lower = params.toLowerCase(java.util.Locale.ROOT);
+        if (lower.startsWith("stat_") || lower.equals("mining_progress")) {
+            return playerStat(offlinePlayer, params);
         }
 
         if (params.equalsIgnoreCase("count_enabled")) {
@@ -152,8 +181,10 @@ public class MinePlaceholder extends PlaceholderExpansion {
             case "status" -> mine.isEnabled() ? "Enabled" : "Disabled";
             case "warndistance" -> String.valueOf(mine.getWarnDistance());
             case "blocks_broken" -> String.valueOf(mine.getBlocksBroken());
-            case "blocks_count" -> String.valueOf(mine.getRegion().getBlockCount());
-            case "precent_left" -> String.valueOf(Math.round(mine.getPercentageOfMineLeft() * 10000.0) / 10000.0);
+            case "blocks_count" -> String.valueOf(mine.getTotalMineableBlocks());
+            case "blocks_left" -> String.valueOf(mine.getBlocksLeft());
+            case "regenerating" -> String.valueOf(mine.getPendingRegens().size());
+            case "percent_left", "precent_left" -> String.valueOf(Math.round(mine.getPercentageOfMineLeft() * 10000.0) / 10000.0);
             default -> null;
         };
     }
@@ -161,13 +192,7 @@ public class MinePlaceholder extends PlaceholderExpansion {
 
     @Nullable
     private BasicMine findMineAt(@NotNull Player player) {
-        Location location = player.getLocation();
-        for (BasicMine mine : mineManager.getMines()) {
-            if (mine.isInsideMine(location)) {
-                return mine;
-            }
-        }
-        return null;
+        return mineManager.getMineAt(player.getWorld(), player.getX(), player.getY(), player.getZ());
     }
 
 

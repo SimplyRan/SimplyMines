@@ -7,6 +7,7 @@ import me.simplyran.simplymines.gui.Menu;
 import me.simplyran.simplymines.gui.MenuCommonText;
 import me.simplyran.simplymines.gui.MenuServices;
 import me.simplyran.simplymines.gui.Numbers;
+import me.simplyran.simplymines.gui.buttons.ToggleButton;
 import me.simplyran.simplymines.objects.BasicMine;
 import me.simplyran.simplymines.objects.ConfigData;
 import me.simplyran.simplymines.utils.MessageUtils;
@@ -24,6 +25,17 @@ public class EditItemDropActionGUI extends Menu {
     private final ConfigData<String> setHeldLore1 = lang(PATH + "set-held-lore-1", "<#8b9bb4>Click while holding an item");
     private final ConfigData<String> setHeldLore2 = lang(PATH + "set-held-lore-2", "<dark_gray>(or click an item in your inventory below)");
 
+    private final ConfigData<String> maxAmountName = lang(PATH + "max-amount-name", "Max Amount");
+    private final ConfigData<String> maxAmountDescription = lang(PATH + "max-amount-description", "Drops a random amount between the amount above and this.");
+    private final ConfigData<String> fortuneLabel = lang(PATH + "fortune-label", "Affected By Fortune");
+    private final ConfigData<String> fortuneDescription = lang(PATH + "fortune-description", "Fortune / Mining Fortune multiplies this drop.");
+    private final ConfigData<String> silkLabel = lang(PATH + "silk-label", "Silk Touch Only");
+    private final ConfigData<String> silkDescription = lang(PATH + "silk-description", "Only drops with Silk Touch (enchant or stat).");
+    private final ConfigData<String> extraOnlyLabel = lang(PATH + "extra-only-label", "Only As Extra");
+    private final ConfigData<String> extraOnlyDescription = lang(PATH + "extra-only-description", "Never rolls on its own, only as another drop's extra.");
+    private final ConfigData<String> extraDropsName = lang(PATH + "extra-drops-name", "Extra Drops");
+    private final ConfigData<String> extraDropsDescription = lang(PATH + "extra-drops-description", "Rolled first; the first hit replaces this drop. Linked: <count>");
+
     private final ConfigData<String> mustHoldItem = lang("messages.action-edit-item-drop-must-hold", "<#ef6f6c>You must be holding an item.");
 
     public EditItemDropActionGUI(MenuServices services) {
@@ -33,7 +45,7 @@ public class EditItemDropActionGUI extends Menu {
     public void open(Player player, String block, BasicMine mine, ItemDropAction action) {
         Runnable back = () -> services.guiManager().getBlockActionsGUI().open(player, block, mine);
         Runnable self = () -> open(player, block, mine, action);
-        Gui gui = createGui(5, MessageUtils.format(title), back, () -> services.mineManager().saveMineAsync(mine));
+        Gui gui = createGui(6, MessageUtils.format(title), back, () -> services.mineManager().saveMineAsync(mine));
 
         gui.setPlayerInventoryAction(event -> {
             ItemStack clicked = event.getCurrentItem();
@@ -70,6 +82,22 @@ public class EditItemDropActionGUI extends Menu {
                 delta -> adjustChance(gui, action, delta / 100.0),
                 typeValueButton(player, self, value -> adjustChance(gui, action, value / 100.0 - action.getChance())));
 
+        Runnable save = () -> services.mineManager().saveMineAsync(mine);
+        gui.setItem(5, 2, numberButton(player, Material.CHEST, MessageUtils.format(maxAmountName), MessageUtils.format(maxAmountDescription),
+                action.getMaxAmount(), 1, 10, value -> {
+                    action.setMaxAmount((int) Math.round(value));
+                    save.run();
+                }, self));
+        new ToggleButton(gui, 5, 4, MessageUtils.format(fortuneLabel), MessageUtils.format(fortuneDescription),
+                action::isAffectedByFortune, action::setAffectedByFortune, save).render();
+        new ToggleButton(gui, 5, 5, MessageUtils.format(silkLabel), MessageUtils.format(silkDescription),
+                action::isSilkTouchOnly, action::setSilkTouchOnly, save).render();
+        new ToggleButton(gui, 5, 6, MessageUtils.format(extraOnlyLabel), MessageUtils.format(extraOnlyDescription),
+                action::isOnlyAsExtra, action::setOnlyAsExtra, save).render();
+        gui.setItem(5, 8, linkButton(Material.ENDER_CHEST, MessageUtils.format(extraDropsName),
+                MessageUtils.format(extraDropsDescription, "count", String.valueOf(action.getExtraDrops().size())),
+                () -> services.guiManager().getExtraDropsGUI().open(player, block, mine, action, self)));
+
         gui.open(player);
     }
 
@@ -93,9 +121,11 @@ public class EditItemDropActionGUI extends Menu {
 
     private void renderDisplay(Gui gui, ItemDropAction action) {
         String chancePercent = Numbers.percent(action.getChance());
+        String amount = action.getMaxAmount() > action.getAmount()
+                ? action.getAmount() + "-" + action.getMaxAmount() : String.valueOf(action.getAmount());
         gui.setItem(2, 5, Btn.of(action.getItemStack())
                 .amount(action.getAmount())
-                .lore(MessageUtils.format(MenuCommonText.AMOUNT_LORE, "amount", String.valueOf(action.getAmount()))
+                .lore(MessageUtils.format(MenuCommonText.AMOUNT_LORE, "amount", amount)
                         .colorIfAbsent(NamedTextColor.WHITE))
                 .lore(MessageUtils.format(MenuCommonText.CHANCE_LORE, "percent", chancePercent)
                         .colorIfAbsent(NamedTextColor.WHITE))

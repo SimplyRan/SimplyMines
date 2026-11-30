@@ -19,7 +19,13 @@ import me.simplyran.simplymines.requirements.reset.ResetRequirementFactory;
 import me.simplyran.simplymines.requirements.reset.ResetRequirementRegistry;
 import me.simplyran.simplymines.requirements.reset.impl.PercentResetRequirement;
 import me.simplyran.simplymines.requirements.reset.impl.TimeResetRequirement;
+import me.simplyran.simplymines.mining.BlockProfile;
+import me.simplyran.simplymines.mining.MiningModule;
+import me.simplyran.simplymines.mining.MiningSession;
+import me.simplyran.simplymines.stats.MiningStats;
+import me.simplyran.simplymines.stats.StatProvider;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,16 +41,66 @@ public class SimplyMinesAPI {
     private final MineManager mineManager;
     private final SelectionManager selectionManager;
     private final ConfigManager configManager;
+    private final MiningModule mining;
 
     public SimplyMinesAPI(@NotNull MineManager mineManage,
                           @NotNull SelectionManager selectionManager,
-                          @NotNull ConfigManager configManager){
+                          @NotNull ConfigManager configManager,
+                          @NotNull MiningModule mining){
         if (INSTANCE == null){
             INSTANCE = this;
         }
         this.mineManager = mineManage;
         this.selectionManager = selectionManager;
         this.configManager = configManager;
+        this.mining = mining;
+    }
+
+    // ------------------------------------------------------------------
+    // Mining (2.0): stats, block profiles, sessions, regeneration
+    // ------------------------------------------------------------------
+
+    /**
+     * Lets your plugin change players' mining stats (e.g. from custom items or skills).
+     * Providers run after items, enchantments and potion effects were counted.
+     */
+    public void registerStatProvider(@NotNull StatProvider provider){
+        mining.getStats().registerProvider(provider);
+    }
+
+    /** A player's current mining stats, as Custom Mining would use them right now. */
+    @NotNull
+    public MiningStats getStats(@NotNull Player player){
+        return mining.getStats().calculate(player);
+    }
+
+    /** The profile that applies to a block in a mine (the mine's own, else the global one), or null. */
+    @Nullable
+    public BlockProfile getBlockProfile(@NotNull String mineName, @NotNull String blockId){
+        return mining.getProfiles().resolve(getMine(mineName), blockId);
+    }
+
+    /** Sets (or with null removes) a mine's own profile for a block and saves the mine. */
+    public void setBlockProfile(@NotNull String mineName, @NotNull String blockId, @Nullable BlockProfile profile){
+        BasicMine mine = getMine(mineName);
+        if (mine == null) return;
+        mine.setBlockProfile(blockId, profile);
+        mineManager.saveMineAsync(mine);
+    }
+
+    /** The block a player is mining right now in a Custom Mining mine, or null. */
+    @Nullable
+    public MiningSession getMiningSession(@NotNull Player player){
+        return mining.getSessions().activeSession(player);
+    }
+
+    /** Turns a block in a mine into {@code tempBlock} and brings back {@code resultBlock} after {@code seconds}. */
+    public void scheduleRegen(@NotNull String mineName, @NotNull Location location,
+                              @NotNull String resultBlock, @NotNull String tempBlock, int seconds){
+        BasicMine mine = getMine(mineName);
+        if (mine == null) return;
+        mining.getRegen().schedule(mine, location.getBlockX(), location.getBlockY(), location.getBlockZ(),
+                resultBlock, tempBlock, seconds);
     }
 
     @Nullable
@@ -56,11 +112,12 @@ public class SimplyMinesAPI {
         return mineManager.getMines();
     }
 
-    /*
-    This will not save mine to disk until next Runnable Save.
+    /**
+     * Adds and saves a mine. Ignored when a mine with the same name (ignoring case) already exists,
+     * check with {@link #getMine} first.
      */
     public void addMine(@NotNull BasicMine mine){
-        mineManager.addMine(mine);
+        if (mineManager.addMine(mine)) mineManager.saveMineAsync(mine);
     }
 
     /*
@@ -77,9 +134,8 @@ public class SimplyMinesAPI {
 
     /**
      * Registers a factory for a custom IMineRequirement type so it can be
-     * saved to and loaded from disk. Your class must also expose a
-     * {@code public static final String NAME} field matching the id you
-     * register here — the database uses it via reflection when serializing.
+     * saved to and loaded from disk. The id must match what your requirement's
+     * {@code getSerializationKey()} returns.
      */
     public void registerMineRequirement(@NotNull String id, @NotNull MineRequirementFactory factory){
         MineRequirementRegistry.register(id, factory);

@@ -51,6 +51,10 @@ public final class CommandText {
         entry("setteleport", "[mine]", "Set a mine's teleport point to where you stand");
         entry("save", "[mine]", "Save a mine to storage");
         entry("tool", "", "Toggle the selection tool");
+        entry("item", "[set|type|clear|info]", "Edit the mining stats of the item in your hand");
+        entry("stats", "[player]", "Show mining stats");
+        entry("simulate", "[mine] [block] [times] [player]", "Simulate a block's drops");
+        entry("regen", "[mine] [now|clear]", "Show, restore or clear waiting regenerations");
         entry("reload", "[mines|config]", "Reload config, lang and mines");
         entry("version", "", "Show the plugin version and check for updates");
     }

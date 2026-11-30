@@ -5,6 +5,8 @@ import it.unimi.dsi.fastutil.Pair;
 import me.simplyran.simplymines.actions.ActionRegistry;
 import me.simplyran.simplymines.actions.IAction;
 import me.simplyran.simplymines.managers.ConfigManager;
+import me.simplyran.simplymines.mining.BlockProfile;
+import me.simplyran.simplymines.mining.PendingRegen;
 import me.simplyran.simplymines.objects.BasicMine;
 import me.simplyran.simplymines.objects.BoxedRegion;
 import me.simplyran.simplymines.requirements.mine.IMineRequirement;
@@ -19,6 +21,8 @@ import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -37,6 +41,8 @@ public class MineSerializer {
     private final WorkloadRunnable workloadRunnable;
     private final ConfigManager configManager;
     private final Logger logger;
+
+    private final Set<String> missingWorldsReported = new HashSet<>();
 
     public MineSerializer(@NotNull WorkloadRunnable workloadRunnable,
                           @NotNull ConfigManager configManager,
@@ -58,7 +64,10 @@ public class MineSerializer {
         World world = Bukkit.getWorld(worldName);
 
         if (world == null) {
-            logger.warning("Could not find world '" + worldName + "' for mine '" + mineName + "'");
+            if (missingWorldsReported.add(worldName + "/" + mineName)) {
+                logger.warning("World '" + worldName + "' of mine '" + mineName
+                        + "' isn't loaded; the mine loads as soon as the world does.");
+            }
             return null;
         }
 
@@ -113,6 +122,36 @@ public class MineSerializer {
                 settings
         );
 
+        settings.setCustomMining(getBool(json, "customMining", MineSettings.DEFAULT_CUSTOM_MINING));
+        settings.setRegenOnly(getBool(json, "regenOnly", MineSettings.DEFAULT_REGEN_ONLY));
+
+        if (json.has("blocksBroken")) {
+            mine.setBlocksBroken(json.get("blocksBroken").getAsInt());
+        }
+
+        if (json.has("placedBlocks")) {
+            for (JsonElement element : json.getAsJsonArray("placedBlocks")) {
+                mine.addPlacedIndex(element.getAsLong());
+            }
+        }
+
+        if (json.has("block_profiles")) {
+            for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("block_profiles").entrySet()) {
+                if (!entry.getValue().isJsonObject()) continue;
+                mine.setBlockProfile(entry.getKey(), BlockProfile.fromJson(entry.getValue().getAsJsonObject()));
+            }
+        }
+
+        if (json.has("pending_regens")) {
+            long blockCount = mine.getRegion().getBlockCount();
+            for (JsonElement element : json.getAsJsonArray("pending_regens")) {
+                JsonArray entry = element.getAsJsonArray();
+                long index = entry.get(0).getAsLong();
+                if (index < 0 || index >= blockCount) continue;
+                mine.addPendingRegen(new PendingRegen(index, entry.get(1).getAsLong(), entry.get(2).getAsString()));
+            }
+        }
+
         if (json.has("mine_requirements")) {
             for (JsonElement element : json.getAsJsonArray("mine_requirements")) {
                 IMineRequirement requirement =
@@ -158,7 +197,8 @@ public class MineSerializer {
         MineSettings s = mine.getSettings();
 
         json.addProperty("enabled",           s.isEnabled());
-        json.addProperty("world",             region.getWorld().getName());
+        json.addProperty("world",             region.getWorldName());
+        json.addProperty("blocksBroken",      mine.getBlocksBroken());
 
         JsonObject c1 = new JsonObject();
         c1.addProperty("x", region.getMaxX());
@@ -194,6 +234,28 @@ public class MineSerializer {
         json.addProperty("fortuneEnabled",     s.isFortuneEnabled());
         json.addProperty("autoPickup",         s.isAutoPickup());
         json.addProperty("autoSmelt",          s.isAutoSmelt());
+        json.addProperty("customMining",       s.isCustomMining());
+        json.addProperty("regenOnly",          s.isRegenOnly());
+
+        JsonArray placed = new JsonArray();
+        for (long index : mine.getPlacedBlockIndexes()) placed.add(index);
+        json.add("placedBlocks", placed);
+
+        JsonObject profiles = new JsonObject();
+        for (Map.Entry<String, BlockProfile> entry : mine.getBlockProfiles().entrySet()) {
+            profiles.add(entry.getKey(), entry.getValue().toJson());
+        }
+        json.add("block_profiles", profiles);
+
+        JsonArray regens = new JsonArray();
+        for (PendingRegen regen : mine.getPendingRegens()) {
+            JsonArray entry = new JsonArray();
+            entry.add(regen.index());
+            entry.add(regen.restoreAt());
+            entry.add(regen.blockId());
+            regens.add(entry);
+        }
+        json.add("pending_regens", regens);
 
         // Mine requirements — use getSerializationKey() instead of reflection
         JsonArray mineRequirements = new JsonArray();

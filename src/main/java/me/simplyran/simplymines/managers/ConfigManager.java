@@ -35,6 +35,13 @@ public class ConfigManager {
         }
     }
 
+    /** Changes a config value from code (e.g. a settings menu) and writes it to config.yml straight away. */
+    public <T> void set(@NotNull ConfigData<T> data, T value) {
+        data.setValue(value);
+        plugin.getConfig().set(data.getPath(), value);
+        plugin.saveConfig();
+    }
+
     public void registerLang(@NotNull ConfigData<String> data) {
         langManager.register(data);
     }

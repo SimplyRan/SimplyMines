@@ -19,23 +19,24 @@ public class WorkloadRunnable implements Runnable{
     private final ConfigData<Integer> maxWorkloads = ConfigFactory.newConfigData("max_workload", 20_000_000);
     private final ConfigData<Double> maxMillisPerTick = ConfigFactory.newConfigData("max_milles_per_tick", 2.5);
 
-    private Deque<Workload> workloadDeque = new ArrayDeque<>();
+    private final Deque<Workload> workloadDeque = new ArrayDeque<>();
 
     public WorkloadRunnable(@NotNull ConfigManager configManager){
         configManager.register(maxWorkloads);
         configManager.register(maxMillisPerTick);
     }
 
-    public void addWorkload(Workload workload){
-        // If workload is more than max_workload its too much and not adding new workloads
-        if (workloadDeque.size() >= maxWorkloads.getValue()) return;
+    /** Queues a workload. Returns false when the queue is full (max_workload) and it was dropped. */
+    public boolean addWorkload(Workload workload){
+        if (workloadDeque.size() >= maxWorkloads.getValue()) return false;
 
         this.workloadDeque.add(workload);
+        return true;
     }
 
-
-    public void resetWorkloadDeque(){
-        workloadDeque = new ArrayDeque<>();
+    /** Puts a running workload back at the end of the queue. Never dropped, it was already counted. */
+    public void requeue(Workload workload){
+        this.workloadDeque.add(workload);
     }
 
     @Override

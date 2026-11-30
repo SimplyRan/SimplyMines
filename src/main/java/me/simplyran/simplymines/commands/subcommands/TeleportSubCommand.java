@@ -61,6 +61,20 @@ public class TeleportSubCommand implements SubCommand {
         return mineManager.getMinesNames().stream().toList();
     }
 
+    @Override
+    public List<String> tabcomplete(@NotNull CommandSender sender) {
+        return mineManager.getMines().stream()
+                .filter(mine -> canTeleport(sender, mine))
+                .map(BasicMine::getName)
+                .toList();
+    }
+
+    private boolean canTeleport(@NotNull CommandSender sender, @NotNull BasicMine mine) {
+        String node = getPermission() + ".";
+        return sender.hasPermission(node + mine.getName())
+                || sender.hasPermission(node + mine.getName().toLowerCase(java.util.Locale.ROOT));
+    }
+
 
     @Override
     public void preform(@NotNull CommandSender sender, @NonNull @NotNull String[] args, String mainCommandName) {
@@ -76,18 +90,17 @@ public class TeleportSubCommand implements SubCommand {
 
         String mineName = args[1];
 
-        if (!player.hasPermission(getPermission()+ "." + mineName)) {
-            sender.sendMessage(MessageUtils.format(sender, noPermissionTeleport));
-            return;
-        }
-
-
         BasicMine mine = mineManager.getMine(mineName);
         if (mine == null) {
             sender.sendMessage(MessageUtils.format(sender, CommandText.MINE_NOT_FOUND, "mine", mineName));
             return;
         }
-        Location teleportLocation = mine.getTeleportLocation();
+        if (!canTeleport(player, mine)) {
+            sender.sendMessage(MessageUtils.format(sender, noPermissionTeleport));
+            return;
+        }
+        mineName = mine.getName();
+        Location teleportLocation = mine.getTeleportTarget();
         if (teleportLocation == null) {
             sender.sendMessage(MessageUtils.format(sender, noTeleportLocation, "mine", mineName));
             return;

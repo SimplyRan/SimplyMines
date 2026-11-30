@@ -24,7 +24,7 @@ public class MineSettings {
     public static final boolean DEFAULT_WARN_NEAR            = false;
     public static final boolean DEFAULT_WARN_GLOBAL          = false;
     public static final List<Integer> DEFAULT_WARN_SECONDS   = List.of(30, 15, 5, 3, 2, 1);
-    public static final boolean DEFAULT_TELEPORT_PLAYERS     = false;
+    public static final boolean DEFAULT_TELEPORT_PLAYERS     = true;
     public static final int     DEFAULT_WARN_DISTANCE        = 50;
     public static final boolean DEFAULT_USE_PHYSICS          = false;
     public static final boolean DEFAULT_REPLACE_MODE         = true;
@@ -32,6 +32,8 @@ public class MineSettings {
     public static final boolean DEFAULT_FORTUNE_ENABLED      = false;
     public static final boolean DEFAULT_AUTO_PICKUP          = false;
     public static final boolean DEFAULT_AUTO_SMELT           = false;
+    public static final boolean DEFAULT_CUSTOM_MINING        = false;
+    public static final boolean DEFAULT_REGEN_ONLY           = false;
 
     private boolean enabled;
     private boolean warnNear;
@@ -46,6 +48,10 @@ public class MineSettings {
     private boolean autoPickup;
     private boolean autoSmelt;
     @Nullable private Location teleportLocation;
+    /** Break time comes from block Strength and the player's Mining Speed instead of vanilla rules. */
+    private boolean customMining = DEFAULT_CUSTOM_MINING;
+    /** Time and percent resets are skipped; the mine only comes back block by block through regeneration. */
+    private boolean regenOnly = DEFAULT_REGEN_ONLY;
 
     public MineSettings(
             boolean enabled,

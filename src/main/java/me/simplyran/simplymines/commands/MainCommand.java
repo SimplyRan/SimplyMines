@@ -7,6 +7,7 @@ import me.simplyran.simplymines.managers.ConfigManager;
 import me.simplyran.simplymines.managers.GuiManager;
 import me.simplyran.simplymines.managers.MineManager;
 import me.simplyran.simplymines.managers.SelectionManager;
+import me.simplyran.simplymines.mining.MiningModule;
 import me.simplyran.simplymines.objects.ConfigData;
 import me.simplyran.simplymines.factories.ConfigFactory;
 import me.simplyran.simplymines.updater.UpdateChecker;
@@ -42,7 +43,8 @@ public class MainCommand implements CommandExecutor {
                        @NotNull SelectionManager selectionManager,
                        @NotNull ConfigManager configManager,
                        @NotNull SimplyMines plugin,
-                       @NotNull UpdateChecker updateChecker) {
+                       @NotNull UpdateChecker updateChecker,
+                       @NotNull MiningModule mining) {
         this.guiManager = guiManager;
         configManager.registerLang(onlyPlayers);
         configManager.registerLang(unknownSubcommand);
@@ -65,6 +67,10 @@ public class MainCommand implements CommandExecutor {
         subCommands.add(new EditSubCommand(mineManager, configManager, guiManager));
         subCommands.add(new RenameSubCommand(mineManager, configManager));
         subCommands.add(new VersionSubCommand(configManager, plugin, updateChecker));
+        subCommands.add(new ItemSubCommand(configManager, guiManager, mining));
+        subCommands.add(new StatsSubCommand(configManager, guiManager, mining));
+        subCommands.add(new SimulateSubCommand(mineManager, configManager, mining));
+        subCommands.add(new RegenSubCommand(mineManager, configManager, mining));
     }
 
     @Override

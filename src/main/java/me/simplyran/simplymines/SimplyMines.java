@@ -19,6 +19,7 @@ import me.simplyran.simplymines.listeners.SelectionListener;
 import me.simplyran.simplymines.listeners.ServerLoadListener;
 import me.simplyran.simplymines.listeners.UpdateNotifyListener;
 import me.simplyran.simplymines.managers.*;
+import me.simplyran.simplymines.mining.MiningModule;
 import me.simplyran.simplymines.placeholders.MinePlaceholder;
 import me.simplyran.simplymines.updater.UpdateChecker;
 import me.simplyran.simplymines.requirements.mine.MineRequirementRegistry;
@@ -36,6 +37,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.Nullable;
 
 public final class SimplyMines extends JavaPlugin {
 
@@ -47,7 +49,8 @@ public final class SimplyMines extends JavaPlugin {
     private SelectionManager selectionManager;
     private ConfigManager configManager;
     private UpdateChecker updateChecker;
-    @Getter private static Economy economy;
+    private MiningModule miningModule;
+    private static Economy economy;
 
     @Getter private static boolean ITEMSADDER_LOADED = false;
 
@@ -63,8 +66,8 @@ public final class SimplyMines extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
 
-        if(!setupEconomy()){
-            getLogger().info("Vault is not installed. Cannot use economy.");
+        if (getEconomy() == null) {
+            getLogger().info("No Vault economy found yet. Economy actions start working once one registers.");
         }
 
         checkLoadedTextureManagers();
@@ -94,8 +97,11 @@ public final class SimplyMines extends JavaPlugin {
         this.mineManager = new MineManager(this, mineSerializer, database);
 
 
+        //Custom Mining, tool stats, regeneration and Mining Spread
+        this.miningModule = new MiningModule(this, configManager, mineManager, workloadRunnable);
+
         //Creating GUIManager
-        this.guiManager = new GuiManager(configManager,this, mineManager);
+        this.guiManager = new GuiManager(configManager,this, mineManager, miningModule);
 
 
         //Creating RunnableManager - depending on mineManager
@@ -108,7 +114,7 @@ public final class SimplyMines extends JavaPlugin {
         this.selectionManager = new SelectionManager();
 
         //Register the API
-        new SimplyMinesAPI(mineManager, selectionManager, configManager);
+        new SimplyMinesAPI(mineManager, selectionManager, configManager, miningModule);
 
 
 
@@ -125,6 +131,9 @@ public final class SimplyMines extends JavaPlugin {
         //Scheduling the action bar shown inside mines
         actionBarManager.start();
 
+        //Mining sessions, the Custom Mining zone tracker and regeneration
+        miningModule.start();
+
         loadPlaceholders();
         registerListeners();
         registerCommands();
@@ -136,7 +145,7 @@ public final class SimplyMines extends JavaPlugin {
 
     private void loadPlaceholders(){
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            new MinePlaceholder(mineManager).register();
+            new MinePlaceholder(mineManager, miningModule).register();
         }
     }
 
@@ -157,10 +166,12 @@ public final class SimplyMines extends JavaPlugin {
         getServer().getScheduler().cancelTask(workloadTaskID);
         getServer().getScheduler().cancelTask(runnableManagerTaskID);
         if (actionBarManager != null) actionBarManager.stop();
+        //Gives every player their normal break speed back and hides progress bars.
+        if (miningModule != null) miningModule.stop();
 
         getLogger().info("Saving All Mines...");
         //Drains pending async saves, saves everything sync, then closes the database.
-        mineManager.shutdown();
+        if (mineManager != null) mineManager.shutdown();
         SmeltRegistry.clear();
     }
 
@@ -240,7 +251,7 @@ public final class SimplyMines extends JavaPlugin {
         );
 
         getServer().getPluginManager().registerEvents(
-                new ServerLoadListener(),
+                new ServerLoadListener(this, mineManager),
                 this
         );
 
@@ -258,7 +269,8 @@ public final class SimplyMines extends JavaPlugin {
                 selectionManager,
                 configManager,
                 this,
-                updateChecker);
+                updateChecker,
+                miningModule);
 
         PluginCommand simplyminesCommand = this.getCommand("sm");
         if (simplyminesCommand == null){
@@ -269,16 +281,14 @@ public final class SimplyMines extends JavaPlugin {
         simplyminesCommand.setTabCompleter(new MainCommandTabComplete(mainCommand.getSubCommands()));
     }
 
-    private boolean setupEconomy() {
-        if (getServer().getPluginManager().getPlugin("Vault") == null) {
-            return false;
+    /** The Vault economy, looked up again until one is registered so late-loading economy plugins work. */
+    @Nullable
+    public static Economy getEconomy() {
+        if (economy == null && Bukkit.getPluginManager().getPlugin("Vault") != null) {
+            RegisteredServiceProvider<Economy> rsp = Bukkit.getServicesManager().getRegistration(Economy.class);
+            if (rsp != null) economy = rsp.getProvider();
         }
-        RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
-        if (rsp == null) {
-            return false;
-        }
-        economy = rsp.getProvider();
-        return true;
+        return economy;
     }
 
 

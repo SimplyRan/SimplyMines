@@ -1,385 +1,745 @@
 messages:
-  only-players: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Only players can use this command."
-  no-permission: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>You don't have permission to do that."
-
-  reloaded: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mines and config reloaded."
-  reloaded-mines: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mines reloaded."
-  reloaded-config: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Config and lang reloaded."
-
-  unknown-subcommand: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Unknown subcommand <white><input><#ef6f6c>. Try <#ffd166>/<label> help<#ef6f6c>."
-
-  mine-reset: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has been reset."
-  mine-not-found: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Mine <white><mine> <#ef6f6c>was not found."
-
-  mine-already-exists: "<#ef6f6c>Mine <white><mine> <#ef6f6c>already exists."
-  no-selection: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>No selection found. Use a Wooden Hoe to select 2 corners."
-
-  selected-corner-1: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Corner 1 set at <white><x>, <y>, <z>"
-  selected-corner-2: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Corner 2 set at <white><x>, <y>, <z>"
-
-  mine-deleted: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has been deleted."
-
-  mine-disabled: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Disabled <white><mine><#ef6f6c>."
-
-  mine-enabled: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Enabled <white><mine><#7bd88f>."
-
-  mine-moved: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has been moved."
-
-  teleport-set: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Teleport point for <white><mine> <#7bd88f>set to your position."
-
-  no-permission-teleport: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>You do not have permission to teleport to mines."
-  no-teleport-location: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Mine <white><mine> <#ef6f6c>has no teleport point set."
-  no-teleportable-mines: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>There are no mines you can teleport to."
-  mine-teleported: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Teleported to <white><mine><#7bd88f>."
-
-  warn-global: "<#ffd166><mine> <#8b9bb4>resets in <#ef6f6c><seconds>s<#8b9bb4> (server-wide)!"
-  warn-near: "<#ffd166><mine> <#8b9bb4>resets nearby in <#ef6f6c><seconds>s<#8b9bb4>!"
-
+  only-players: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Only players can use this
+    command.
+  no-permission: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>You don't have permission
+    to do that.
+  
+  reloaded: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mines and config reloaded.
+  reloaded-mines: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mines reloaded.
+  reloaded-config: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Config and lang reloaded.
+  
+  unknown-subcommand: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Unknown subcommand
+    <white><input><#ef6f6c>. Try <#ffd166>/<label> help<#ef6f6c>.
+  
+  mine-reset: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has
+    been reset.
+  mine-not-reset: '<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Mine <white><mine> <#ef6f6c>can''t
+    reset now: it is already resetting, has no blocks, or its world isn''t loaded.'
+  mine-not-found: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Mine <white><mine> <#ef6f6c>was
+    not found.
+  
+  mine-already-exists: <#ef6f6c>Mine <white><mine> <#ef6f6c>already exists.
+  no-selection: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>No selection found. Use
+    a Wooden Hoe to select 2 corners.
+  
+  selected-corner-1: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Corner 1 set at <white><x>,
+    <y>, <z>
+  selected-corner-2: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Corner 2 set at <white><x>,
+    <y>, <z>
+  
+  mine-deleted: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has
+    been deleted.
+  
+  mine-disabled: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Disabled <white><mine><#ef6f6c>.
+  
+  mine-enabled: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Enabled <white><mine><#7bd88f>.
+  
+  mine-moved: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has
+    been moved.
+  
+  teleport-set: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Teleport point for <white><mine>
+    <#7bd88f>set to your position.
+  
+  no-permission-teleport: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>You do not have
+    permission to teleport to mines.
+  no-teleport-location: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Mine <white><mine>
+    <#ef6f6c>has no teleport point set.
+  no-teleportable-mines: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>There are no mines
+    you can teleport to.
+  mine-teleported: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Teleported to <white><mine><#7bd88f>.
+  
+  warn-global: <#ffd166><mine> <#8b9bb4>resets in <#ef6f6c><seconds>s<#8b9bb4> (server-wide)!
+  warn-near: <#ffd166><mine> <#8b9bb4>resets nearby in <#ef6f6c><seconds>s<#8b9bb4>!
+  
   # Action bar shown while standing inside a mine. Placeholders:
   #   <mine> <percent_left> <blocks_left> <blocks_broken> <blocks_total> <time_left> <reset_time>
   # (<time_left> and <reset_time> only exist in the "timed" version, used by mines with a time reset.)
   # PlaceholderAPI placeholders work too, but are a little slower than plain ones.
-  actionbar-timed: "<#ffd166><mine> <dark_gray>| <#8b9bb4>Left <#7bd88f><percent_left>% <dark_gray>(<white><blocks_left><dark_gray>/<white><blocks_total><dark_gray>) | <#8b9bb4>Reset <#ef6f6c><time_left>"
-  actionbar-untimed: "<#ffd166><mine> <dark_gray>| <#8b9bb4>Left <#7bd88f><percent_left>% <dark_gray>(<white><blocks_left><dark_gray>/<white><blocks_total><dark_gray>)"
-
-  disabled-tool: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Selection tool disabled."
-  enabled-tool: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Selection tool enabled."
-
-  higher-efficiency-level: "<#ef6f6c>You need a tool with Efficiency <level> or higher to mine here."
-  missing-enchantments: "<#ef6f6c>You need a tool with <enchantments> to mine here."
-  missing-attributes: "<#ef6f6c>You need a tool with <attributes> to mine here."
-  no-permission-mine: "<#ef6f6c>You don't have permission to mine here."
-
-  action-edit-prompt-command: "<#ffd166>Type the command in chat (without leading /), or 'cancel'."
-  action-edit-command-not-registered: "<#ef6f6c>Warning: '<command>' is not a registered command, it will not run."
-  action-edit-command-set: "<#7bd88f>Command set to <command>"
-  action-edit-item-drop-must-hold: "<#ef6f6c>You must be holding an item."
-
-  update-available: "<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>An update is available: <#7bd88f><latest> <dark_gray>(<white>you're on <current><dark_gray>)"
-  update-click: "<#8b9bb4>» <#ffd166><underlined>Click here to update!"
-  update-hover: "<#8b9bb4>Click to open the download page"
-  version-current: "<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Running SimplyMines <white><current>"
-  version-up-to-date: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>You are running the latest version."
-  version-update-available: "<#ffd166>SimplyMines <dark_gray>» <#ffd166>Update available: <white><latest>"
-  version-check-failed: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Could not check for updates."
-
-  attribute-requirement-prompt-key: "<#ffd166>Type the attribute key as namespace:key (e.g. myplugin:speed), or 'cancel'."
-  attribute-requirement-invalid-key: "<#ef6f6c>That is not a valid key. Use the form namespace:key with lowercase letters, numbers, _ - . /"
-  attribute-requirement-key-added: "<#7bd88f>Added <attribute>. Set its minimum in the next menu."
-  attribute-requirement-detect-none: "<#ef6f6c>Hold a tool that has custom attribute values first."
-  attribute-requirement-detected: "<#7bd88f>Added <count> attribute(s) from your held tool."
-
-  permission-requirement-prompt-node: "<#ffd166>Type the permission node in chat, or 'cancel'."
-  permission-requirement-node-set: "<#7bd88f>Permission node set to <node>"
-
-  invalid-mine-name: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Invalid mine name. Use only letters, numbers, - and _ (max 32 characters)."
-  command-usage: "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Usage: <white>/<label> <sub> <#ffd166><args>"
-  help-header: "<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Commands <dark_gray>(click one to fill it in)"
-  help-line: " <dark_gray>▸ <#ffd166>/<label> <sub> <#8b9bb4><args><dark_gray> - <white><description>"
-  help-hover: "<#8b9bb4>Click to use <#ffd166>/<label> <sub>"
-  help-description-create: "Create a mine from your selection"
-  help-description-edit: "Open the mine editor"
-  help-description-reset: "Reset a mine now"
-  help-description-delete: "Delete a mine"
-  help-description-rename: "Rename a mine"
-  help-description-reassign: "Move a mine to your current selection"
-  help-description-enable: "Enable a mine"
-  help-description-disable: "Disable a mine"
-  help-description-teleport: "Open the teleport menu, or teleport to a mine"
-  help-description-setteleport: "Set a mine's teleport point to where you stand"
-  help-description-save: "Save a mine to storage"
-  help-description-tool: "Toggle the selection tool"
-  help-description-reload: "Reload config, lang and mines"
-  help-description-version: "Show the plugin version and check for updates"
-  mine-renamed: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Renamed <white><old> <#7bd88f>to <white><new><#7bd88f>."
-  mine-saved: "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Saved <white><mine> <#7bd88f>to disk."
+  actionbar-timed: <#ffd166><mine> <dark_gray>| <#8b9bb4>Left <#7bd88f><percent_left>%
+    <dark_gray>(<white><blocks_left><dark_gray>/<white><blocks_total><dark_gray>)
+    | <#8b9bb4>Reset <#ef6f6c><time_left>
+  actionbar-untimed: <#ffd166><mine> <dark_gray>| <#8b9bb4>Left <#7bd88f><percent_left>%
+    <dark_gray>(<white><blocks_left><dark_gray>/<white><blocks_total><dark_gray>)
+  
+  disabled-tool: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Selection tool disabled.
+  enabled-tool: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Selection tool enabled.
+  
+  higher-efficiency-level: <#ef6f6c>You need a tool with Efficiency <level> or higher
+    to mine here.
+  missing-enchantments: <#ef6f6c>You need a tool with <enchantments> to mine here.
+  missing-attributes: <#ef6f6c>You need a tool with <attributes> to mine here.
+  no-permission-mine: <#ef6f6c>You don't have permission to mine here.
+  
+  action-edit-prompt-command: <#ffd166>Type the command in chat (without leading /),
+    or 'cancel'.
+  action-edit-command-not-registered: '<#ef6f6c>Warning: ''<command>'' is not a registered
+    command, it will not run.'
+  action-edit-command-set: <#7bd88f>Command set to <command>
+  action-edit-item-drop-must-hold: <#ef6f6c>You must be holding an item.
+  
+  update-available: '<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>An update is available:
+    <#7bd88f><latest> <dark_gray>(<white>you''re on <current><dark_gray>)'
+  update-click: <#8b9bb4>» <#ffd166><underlined>Click here to update!
+  update-hover: <#8b9bb4>Click to open the download page
+  version-current: <#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Running SimplyMines
+    <white><current>
+  version-up-to-date: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>You are running the
+    latest version.
+  version-update-available: '<#ffd166>SimplyMines <dark_gray>» <#ffd166>Update available:
+    <white><latest>'
+  version-check-failed: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Could not check
+    for updates.
+  
+  attribute-requirement-prompt-key: <#ffd166>Type the attribute key as namespace:key
+    (e.g. myplugin:speed), or 'cancel'.
+  attribute-requirement-invalid-key: <#ef6f6c>That is not a valid key. Use the form
+    namespace:key with lowercase letters, numbers, _ - . /
+  attribute-requirement-key-added: <#7bd88f>Added <attribute>. Set its minimum in
+    the next menu.
+  attribute-requirement-detect-none: <#ef6f6c>Hold a tool that has custom attribute
+    values first.
+  attribute-requirement-detected: <#7bd88f>Added <count> attribute(s) from your held
+    tool.
+  
+  permission-requirement-prompt-node: <#ffd166>Type the permission node in chat, or
+    'cancel'.
+  permission-requirement-node-set: <#7bd88f>Permission node set to <node>
+  
+  invalid-mine-name: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Invalid mine name.
+    Use only letters, numbers, - and _ (max 32 characters).
+  command-usage: '<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Usage: <white>/<label>
+    <sub> <#ffd166><args>'
+  help-header: <#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Commands <dark_gray>(click
+    one to fill it in)
+  help-line: ' <dark_gray>▸ <#ffd166>/<label> <sub> <#8b9bb4><args><dark_gray> - <white><description>'
+  help-hover: <#8b9bb4>Click to use <#ffd166>/<label> <sub>
+  help-description-create: Create a mine from your selection
+  help-description-edit: Open the mine editor
+  help-description-reset: Reset a mine now
+  help-description-delete: Delete a mine
+  help-description-rename: Rename a mine
+  help-description-reassign: Move a mine to your current selection
+  help-description-enable: Enable a mine
+  help-description-disable: Disable a mine
+  help-description-teleport: Open the teleport menu, or teleport to a mine
+  help-description-setteleport: Set a mine's teleport point to where you stand
+  help-description-save: Save a mine to storage
+  help-description-tool: Toggle the selection tool
+  help-description-reload: Reload config, lang and mines
+  help-description-version: Show the plugin version and check for updates
+  mine-renamed: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Renamed <white><old> <#7bd88f>to
+    <white><new><#7bd88f>.
+  mine-saved: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Saved <white><mine> <#7bd88f>to
+    disk.
+  mining:
+    need-power: <#ef6f6c>You need <white><required> Breaking Power <#ef6f6c>to mine
+      this (you have <white><have><#ef6f6c>).
+    need-tool: <#ef6f6c>You need a <white><tool> <#ef6f6c>to mine this.
+    unbreakable: <#ef6f6c>This block can't be mined.
+    progress: <#ffd166><block> <dark_gray>- <white><percent>%
+  item-stats:
+    lore-header: <#8b9bb4>Mining Stats
+    lore-line: '<dark_gray>▸ <#8b9bb4><stat>: <white><value>'
+    lore-flag: <dark_gray>▸ <#c792ea><stat>
+  help-description-item: Edit the mining stats of the item in your hand
+  help-description-stats: Show mining stats
+  help-description-simulate: Simulate a block's drops
+  help-description-regen: Show, restore or clear waiting regenerations
+  item:
+    must-hold: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Hold the item you want to
+      edit.
+    unknown-stat: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Unknown stat <white><stat><#ef6f6c>.
+    invalid-value: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Invalid value <white><value><#ef6f6c>.
+    stat-set: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Set <white><stat> <#7bd88f>to
+      <white><value><#7bd88f>.
+    stat-cleared: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Cleared <white><stat><#7bd88f>.
+    type-set: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Item type set to <white><type><#7bd88f>.
+    info-header: '<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Stats on this item <dark_gray>(type:
+      <white><type><dark_gray>)'
+    info-line: ' <dark_gray>▸ <#8b9bb4><stat>: <white><value>'
+    info-empty: ' <dark_gray>▸ <#8b9bb4>No stats set; the material''s defaults from
+      tools.yml apply.'
+  stats:
+    player-not-found: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Player <white><player>
+      <#ef6f6c>is not online.
+    no-permission-others: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>You can only
+      see your own stats.
+    header: <#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Mining stats of <white><player>
+    line: ' <dark_gray>▸ <#8b9bb4><stat>: <white><value>'
+  simulate:
+    header: '<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Drops of <white><block> <#8b9bb4>in
+      <white><mine> <#8b9bb4>over <white><times> <#8b9bb4>breaks:'
+    line: ' <dark_gray>▸ <white><item><#8b9bb4>: <white><total> <dark_gray>(<#8b9bb4><average>
+      per break<dark_gray>)'
+    none: ' <dark_gray>▸ <#8b9bb4>Nothing dropped. Does this block have Item Drop
+      actions?'
+  regen:
+    status: <#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Mine <white><mine> <#8b9bb4>has
+      <white><count> <#8b9bb4>block(s) waiting to regenerate. Next in <white><next>s<#8b9bb4>.
+    restored: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Regenerated <white><count>
+      <#7bd88f>block(s) in <white><mine><#7bd88f>.
+    cleared: <#ffd166>SimplyMines <dark_gray>» <#7bd88f>Forgot <white><count> <#7bd88f>waiting
+      block(s) in <white><mine><#7bd88f>; they come back at the next reset.
 
 menus:
   common:
-    back: "Back"
-    previous: "Previous"
-    next: "Next"
-    remove-action: "<#ef6f6c>Remove Action"
-    left-click-edit: "<#8b9bb4>Left click to edit"
-    shift-right-click-remove: "<#ef6f6c>Shift-right click to remove"
-    chance-lore: "Chance: <percent>%"
-    amount-lore: "Amount: <amount>"
-    adjust-remove-percent: "Remove <amount>% Chance"
-    adjust-add-percent: "Add <amount>% Chance"
-    adjust-remove-amount: "Remove <amount> Amount"
-    adjust-add-amount: "Add <amount> Amount"
-    not-set: "(not set)"
-    materials-header: "<#ffd166>Materials:"
-    material-line: "<#8b9bb4>   <material>: <white><percent>%"
-    type-value-name: "<#ffd166>Type Exact Value"
-    type-value-lore: "<#8b9bb4>Click, then type a number in chat"
-    type-value-prompt: "<#ffd166>Type the new value in chat, or 'cancel'."
-    type-value-invalid: "<#ef6f6c>That is not a valid number."
-    fine-tune-name: "<#ffd166>Fine Tune"
-    fine-tune-lore: "<#8b9bb4>Small steps for precise values"
-    toggle-enabled: "Enabled"
-    toggle-disabled: "Disabled"
-    click-to-toggle: "Click to toggle"
-
+    back: Back
+    previous: Previous
+    next: Next
+    remove-action: <#ef6f6c>Remove Action
+    left-click-edit: <#8b9bb4>Left click to edit
+    shift-right-click-remove: <#ef6f6c>Shift-right click to remove
+    chance-lore: 'Chance: <percent>%'
+    amount-lore: 'Amount: <amount>'
+    adjust-remove-percent: Remove <amount>% Chance
+    adjust-add-percent: Add <amount>% Chance
+    adjust-remove-amount: Remove <amount> Amount
+    adjust-add-amount: Add <amount> Amount
+    not-set: (not set)
+    materials-header: '<#ffd166>Materials:'
+    material-line: '<#8b9bb4>   <material>: <white><percent>%'
+    type-value-name: <#ffd166>Type Exact Value
+    type-value-lore: <#8b9bb4>Click, then type a number in chat
+    type-value-prompt: <#ffd166>Type the new value in chat, or 'cancel'.
+    type-value-invalid: <#ef6f6c>That is not a valid number.
+    fine-tune-name: <#ffd166>Fine Tune
+    fine-tune-lore: <#8b9bb4>Small steps for precise values
+    toggle-enabled: Enabled
+    toggle-disabled: Disabled
+    click-to-toggle: Click to toggle
+  
   mine-teleport:
-    title: "<dark_gray>Mine Teleport"
+    title: <dark_gray>Mine Teleport
     mine-item:
-      world: "<#8b9bb4>World: <white><world>"
-      location: "<#8b9bb4>Location: <white><x>, <y>, <z>"
-      location-corner: "<#8b9bb4>Location: <white><x>, <y>, <z> <dark_gray>(above mine)"
-      size: "<#8b9bb4>Size: <white><blocks> blocks"
-      click: "<#7bd88f>Click to teleport"
-
+      world: '<#8b9bb4>World: <white><world>'
+      location: '<#8b9bb4>Location: <white><x>, <y>, <z>'
+      location-corner: '<#8b9bb4>Location: <white><x>, <y>, <z> <dark_gray>(above
+        mine)'
+      size: '<#8b9bb4>Size: <white><blocks> blocks'
+      click: <#7bd88f>Click to teleport
+  
   main-menu:
-    title: "<dark_gray>Select Mine"
+    title: <dark_gray>Select Mine
     mine-item:
       lore:
-        enabled-true: "<#8b9bb4>Mine Enabled: <#7bd88f>Yes"
-        enabled-false: "<#8b9bb4>Mine Enabled: <#ef6f6c>No"
-        reset-time: "<#8b9bb4>Reset Time: <white><value>"
-        warn-global-true: "<#8b9bb4>Warn Global: <#7bd88f>Yes"
-        warn-global-false: "<#8b9bb4>Warn Global: <#ef6f6c>No"
-        warn-near-true: "<#8b9bb4>Warn Near: <#7bd88f>Yes"
-        warn-near-false: "<#8b9bb4>Warn Near: <#ef6f6c>No"
-        warn-distance: "<#8b9bb4>Warn Distance: <white><value>"
-        teleport-players-true: "<#8b9bb4>Teleport Players: <#7bd88f>Yes"
-        teleport-players-false: "<#8b9bb4>Teleport Players: <#ef6f6c>No"
-        reset-percentage-enabled: "<#8b9bb4>Reset At Percentage: <#7bd88f><percent>% left (Enabled)"
-        reset-percentage-disabled: "<#8b9bb4>Reset At Percentage: <#ef6f6c>Disabled"
-
+        enabled-true: '<#8b9bb4>Mine Enabled: <#7bd88f>Yes'
+        enabled-false: '<#8b9bb4>Mine Enabled: <#ef6f6c>No'
+        reset-time: '<#8b9bb4>Reset Time: <white><value>'
+        warn-global-true: '<#8b9bb4>Warn Global: <#7bd88f>Yes'
+        warn-global-false: '<#8b9bb4>Warn Global: <#ef6f6c>No'
+        warn-near-true: '<#8b9bb4>Warn Near: <#7bd88f>Yes'
+        warn-near-false: '<#8b9bb4>Warn Near: <#ef6f6c>No'
+        warn-distance: '<#8b9bb4>Warn Distance: <white><value>'
+        teleport-players-true: '<#8b9bb4>Teleport Players: <#7bd88f>Yes'
+        teleport-players-false: '<#8b9bb4>Teleport Players: <#ef6f6c>No'
+        reset-percentage-enabled: '<#8b9bb4>Reset At Percentage: <#7bd88f><percent>%
+          left (Enabled)'
+        reset-percentage-disabled: '<#8b9bb4>Reset At Percentage: <#ef6f6c>Disabled'
+    mining-settings-name: Mining Settings
+    mining-settings-lore: Progress bar, Fortune, Mining Spread, enchant effects
+    global-profiles-name: Global Block Profiles
+    global-profiles-lore: Block profiles used in every mine
+    default-tools-name: Default Tool Stats
+    default-tools-lore: Mining Speed and Breaking Power of vanilla tools
+  
   mine-editor:
-    title: "<dark_gray>Editing <#ffd166><mine>"
-    info-button-name: "<#ffd166><mine>"
-    teleport-button-name: "<#c792ea>Teleport To Mine"
-    teleport-button-lore: "<#8b9bb4>Goes to the teleport point, or above the mine if none is set"
-    settings-button-name: "<#ffd166>Mine Settings"
-    settings-button-lore: "<#8b9bb4>Drops, pickup, physics and more"
-    edit-blocks-name: "<#ffd166>Edit Blocks"
-    reset-requirements-name: "<#ffd166>Reset Requirements"
-    reset-requirements-lore: "<#8b9bb4>Choose how and when this mine resets"
-    warn-settings-name: "<#ffd166>Warn Settings"
-    warn-settings-lore: "<#8b9bb4>Warning times and distance"
-    mine-requirements-name: "<#ffd166>Mine Requirements"
-    mine-requirements-lore: "<#8b9bb4>Who can mine here (tool or permission)"
+    title: <dark_gray>Editing <#ffd166><mine>
+    info-button-name: <#ffd166><mine>
+    teleport-button-name: <#c792ea>Teleport To Mine
+    teleport-button-lore: <#8b9bb4>Goes to the teleport point, or above the mine if
+      none is set
+    settings-button-name: <#ffd166>Mine Settings
+    settings-button-lore: <#8b9bb4>Drops, pickup, physics and more
+    edit-blocks-name: <#ffd166>Edit Blocks
+    reset-requirements-name: <#ffd166>Reset Requirements
+    reset-requirements-lore: <#8b9bb4>Choose how and when this mine resets
+    warn-settings-name: <#ffd166>Warn Settings
+    warn-settings-lore: <#8b9bb4>Warning times and distance
+    mine-requirements-name: <#ffd166>Mine Requirements
+    mine-requirements-lore: <#8b9bb4>Who can mine here (tool or permission)
     info-lore:
-      world: "<#8b9bb4>World: <white><world>"
-      blocks: "<#8b9bb4>Size: <white><blocks> blocks"
-      corner-1: "<#ffd166>Corner 1"
-      corner-2: "<#ffd166>Corner 2"
-      coords: "<#8b9bb4>X <white><x>  <#8b9bb4>Y <white><y>  <#8b9bb4>Z <white><z>"
-
+      world: '<#8b9bb4>World: <white><world>'
+      blocks: '<#8b9bb4>Size: <white><blocks> blocks'
+      corner-1: <#ffd166>Corner 1
+      corner-2: <#ffd166>Corner 2
+      coords: <#8b9bb4>X <white><x>  <#8b9bb4>Y <white><y>  <#8b9bb4>Z <white><z>
+    custom-mining-name: Custom Mining
+    custom-mining-lore: Strength, Hardness and tools per block (<state>)
+    regen-name: Regeneration
+    regen-lore: <count> block(s) waiting to come back
+    state-on: 'on'
+    state-off: 'off'
+  
   actions:
     add-block-action:
-      title: "<dark_gray>Add Action"
-      item-drop-name: "<#ffd166>Item Drop"
-      item-drop-lore: "<#8b9bb4>Drops an item when this block is mined"
-      command-name: "<#ffd166>Command"
-      command-lore: "<#8b9bb4>Runs a command as the player when this block is mined"
-      economy-name: "<#ffd166>Economy"
-      economy-lore: "<#8b9bb4>Grants a currency amount when this block is mined"
+      title: <dark_gray>Add Action
+      item-drop-name: <#ffd166>Item Drop
+      item-drop-lore: <#8b9bb4>Drops an item when this block is mined
+      command-name: <#ffd166>Command
+      command-lore: <#8b9bb4>Runs a command as the player when this block is mined
+      economy-name: <#ffd166>Economy
+      economy-lore: <#8b9bb4>Grants a currency amount when this block is mined
     block-actions:
-      title: "<dark_gray>Actions: <#ffd166><block>"
-      add-action-name: "<#7bd88f>Add Action"
-      type-item-drop: "<#8b9bb4>Type: Item Drop"
-      command-name-line: "<white>Command: <command>"
-      economy-name-line: "<white>Economy: <amount>"
+      title: '<dark_gray>Actions: <#ffd166><block>'
+      add-action-name: <#7bd88f>Add Action
+      type-item-drop: '<#8b9bb4>Type: Item Drop'
+      command-name-line: '<white>Command: <command>'
+      economy-name-line: '<white>Economy: <amount>'
     edit-command:
-      title: "<dark_gray>Edit Command Action"
-      set-command-name: "<#ffd166>Set Command"
-      set-command-lore-1: "<#8b9bb4>Click, then type the command in chat"
-      set-command-lore-2: "<dark_gray>e.g. give %player% diamond 1"
-      run-as-console-label: "Run As Console"
-      command-display-name: "<#ffd166>Command"
-      command-display-line: "<white><command>"
+      title: <dark_gray>Edit Command Action
+      set-command-name: <#ffd166>Set Command
+      set-command-lore-1: <#8b9bb4>Click, then type the command in chat
+      set-command-lore-2: <dark_gray>e.g. give %player% diamond 1
+      run-as-console-label: Run As Console
+      command-display-name: <#ffd166>Command
+      command-display-line: <white><command>
     edit-economy:
-      title: "<dark_gray>Edit Economy Action"
-      amount-display-name: "<#ffd166>Amount: <white><amount>"
+      title: <dark_gray>Edit Economy Action
+      amount-display-name: '<#ffd166>Amount: <white><amount>'
     edit-item-drop:
-      title: "<dark_gray>Edit Item Drop"
-      set-held-name: "<#ffd166>Set to Held Item"
-      set-held-lore-1: "<#8b9bb4>Click while holding an item"
-      set-held-lore-2: "<dark_gray>(or click an item in your inventory below)"
-
+      title: <dark_gray>Edit Item Drop
+      set-held-name: <#ffd166>Set to Held Item
+      set-held-lore-1: <#8b9bb4>Click while holding an item
+      set-held-lore-2: <dark_gray>(or click an item in your inventory below)
+      max-amount-name: Max Amount
+      max-amount-description: Drops a random amount between the amount above and this.
+      fortune-label: Affected By Fortune
+      fortune-description: Fortune / Mining Fortune multiplies this drop.
+      silk-label: Silk Touch Only
+      silk-description: Only drops with Silk Touch (enchant or stat).
+      extra-only-label: Only As Extra
+      extra-only-description: Never rolls on its own, only as another drop's extra.
+      extra-drops-name: Extra Drops
+      extra-drops-description: 'Rolled first; the first hit replaces this drop. Linked:
+        <count>'
+  
   blocks:
     block-options:
-      title: "<dark_gray>Edit <#ffd166><block>"
-      edit-spawn-chance-name: "<#ffd166>Edit Spawn Chance"
-      edit-spawn-chance-lore: "<#8b9bb4>Current: <percent>%"
-      edit-actions-name: "<#ffd166>Edit Actions"
-      edit-actions-lore-singular: "<#8b9bb4><amount> action configured"
-      edit-actions-lore-plural: "<#8b9bb4><amount> actions configured"
+      title: <dark_gray>Edit <#ffd166><block>
+      edit-spawn-chance-name: <#ffd166>Edit Spawn Chance
+      edit-spawn-chance-lore: '<#8b9bb4>Current: <percent>%'
+      edit-actions-name: <#ffd166>Edit Actions
+      edit-actions-lore-singular: <#8b9bb4><amount> action configured
+      edit-actions-lore-plural: <#8b9bb4><amount> actions configured
+      profile-name: Mining Profile
+      profile-lore: Strength, Hardness, tool, XP, presets
+      regen-name: Regeneration
+      regen-lore: Come back as the same or another block
+      spread-name: Mining Spread
+      spread-lore: Vein mining of connected blocks
+      simulate-name: Simulate Drops
+      simulate-lore: Test this block's drop chances
     blocks:
-      title: "<dark_gray>Edit Blocks"
-      block-chances-lore: "<#ffd166>Block Chances: <percent>%"
-      actions-count-lore: "<#8b9bb4>Actions: <amount>"
-      action-line: "<#8b9bb4>   <action> (<percent>%)"
-      action-item-drop-label: "Item Drop: <amount>x <material>"
-      action-command-label: "Command: <command>"
-      action-economy-label: "Economy: <amount>"
+      title: <dark_gray>Edit Blocks
+      block-chances-lore: '<#ffd166>Block Chances: <percent>%'
+      actions-count-lore: '<#8b9bb4>Actions: <amount>'
+      action-line: <#8b9bb4>   <action> (<percent>%)
+      action-item-drop-label: 'Item Drop: <amount>x <material>'
+      action-command-label: 'Command: <command>'
+      action-economy-label: 'Economy: <amount>'
     edit-block:
-      title: "<dark_gray>Edit Block Chances"
-      block-percent-name: "<#ffd166>Block Percent: <white><percent>%"
-      all-blocks-name: "<#ffd166>All Blocks"
-      all-blocks-lore: "<#8b9bb4>   <material>: <white><percent>%"
-
+      title: <dark_gray>Edit Block Chances
+      block-percent-name: '<#ffd166>Block Percent: <white><percent>%'
+      all-blocks-name: <#ffd166>All Blocks
+      all-blocks-lore: '<#8b9bb4>   <material>: <white><percent>%'
+  
   requirements:
     add-attribute:
-      title: "<dark_gray>Add Attribute"
-      attribute-name: "<#ffd166><attribute>"
-      attribute-lore: "<#8b9bb4>Click to require this attribute"
-      custom-name: "<#ffd166>Custom Attribute"
-      custom-lore: "<#8b9bb4>Type a key from another plugin, e.g. myplugin:speed"
-      detect-name: "<#ffd166>Detect From Held Tool"
-      detect-lore: "<#8b9bb4>Adds every custom value on the tool in your hand"
+      title: <dark_gray>Add Attribute
+      attribute-name: <#ffd166><attribute>
+      attribute-lore: <#8b9bb4>Click to require this attribute
+      custom-name: <#ffd166>Custom Attribute
+      custom-lore: <#8b9bb4>Type a key from another plugin, e.g. myplugin:speed
+      detect-name: <#ffd166>Detect From Held Tool
+      detect-lore: <#8b9bb4>Adds every custom value on the tool in your hand
     add-enchantment:
-      title: "<dark_gray>Add Enchantment"
-      enchantment-name: "<#ffd166><enchantment>"
-      enchantment-lore: "<#8b9bb4>Click to require this enchantment"
+      title: <dark_gray>Add Enchantment
+      enchantment-name: <#ffd166><enchantment>
+      enchantment-lore: <#8b9bb4>Click to require this enchantment
     add-mine-requirement:
-      title: "<dark_gray>Add Mine Requirement"
-      min-attributes-unavailable: "<#ef6f6c>Min Attributes (Already Added)"
-      min-attributes-name: "<#ffd166>Min Attributes"
-      min-attributes-lore: "<#8b9bb4>Requires tool attributes at set values"
-      min-efficiency-unavailable: "<#ef6f6c>Min Efficiency (Already Added)"
-      min-efficiency-name: "<#ffd166>Min Efficiency"
-      min-efficiency-lore: "<#8b9bb4>Requires a minimum tool efficiency level"
-      min-enchantments-unavailable: "<#ef6f6c>Min Enchantments (Already Added)"
-      min-enchantments-name: "<#ffd166>Min Enchantments"
-      min-enchantments-lore: "<#8b9bb4>Requires several enchantments at set levels"
-      permission-unavailable: "<#ef6f6c>Permission (Already Added)"
-      permission-name: "<#ffd166>Permission"
-      permission-lore: "<#8b9bb4>Requires a permission node"
+      title: <dark_gray>Add Mine Requirement
+      min-attributes-unavailable: <#ef6f6c>Min Attributes (Already Added)
+      min-attributes-name: <#ffd166>Min Attributes
+      min-attributes-lore: <#8b9bb4>Requires tool attributes at set values
+      min-efficiency-unavailable: <#ef6f6c>Min Efficiency (Already Added)
+      min-efficiency-name: <#ffd166>Min Efficiency
+      min-efficiency-lore: <#8b9bb4>Requires a minimum tool efficiency level
+      min-enchantments-unavailable: <#ef6f6c>Min Enchantments (Already Added)
+      min-enchantments-name: <#ffd166>Min Enchantments
+      min-enchantments-lore: <#8b9bb4>Requires several enchantments at set levels
+      permission-unavailable: <#ef6f6c>Permission (Already Added)
+      permission-name: <#ffd166>Permission
+      permission-lore: <#8b9bb4>Requires a permission node
     add-reset-requirement:
-      title: "<dark_gray>Add Reset Requirement"
-      time-reset-unavailable: "<#ef6f6c>Time Reset (Already Added)"
-      time-reset-name: "<#ffd166>Time Reset"
-      time-reset-lore: "<#8b9bb4>Resets on a fixed timer"
-      percent-reset-unavailable: "<#ef6f6c>Percent Reset (Already Added)"
-      percent-reset-name: "<#ffd166>Percent Reset"
-      percent-reset-lore: "<#8b9bb4>Resets once enough of the mine is broken"
+      title: <dark_gray>Add Reset Requirement
+      time-reset-unavailable: <#ef6f6c>Time Reset (Already Added)
+      time-reset-name: <#ffd166>Time Reset
+      time-reset-lore: <#8b9bb4>Resets on a fixed timer
+      percent-reset-unavailable: <#ef6f6c>Percent Reset (Already Added)
+      percent-reset-name: <#ffd166>Percent Reset
+      percent-reset-lore: <#8b9bb4>Resets once enough of the mine is broken
     edit-attribute:
-      title: "<dark_gray>Edit Attribute"
-      adjust-remove: "Remove <amount>"
-      adjust-add: "Add <amount>"
-      display-name: "<#ffd166><attribute>: <white><value>"
-      key-lore: "<#8b9bb4>Key: <white><id>"
-      held-lore: "<#8b9bb4>Your held tool has: <white><value>"
+      title: <dark_gray>Edit Attribute
+      adjust-remove: Remove <amount>
+      adjust-add: Add <amount>
+      display-name: '<#ffd166><attribute>: <white><value>'
+      key-lore: '<#8b9bb4>Key: <white><id>'
+      held-lore: '<#8b9bb4>Your held tool has: <white><value>'
     min-attributes:
-      title: "<dark_gray>Min Attributes"
-      toggle-label: "Min Attributes"
-      add-attribute: "<#7bd88f>Add Attribute"
-      attribute-name: "<#ffd166><attribute>"
-      minimum-lore: "<#8b9bb4>Required Minimum: <white><value>"
-      key-lore: "<#8b9bb4>Key: <white><id>"
+      title: <dark_gray>Min Attributes
+      toggle-label: Min Attributes
+      add-attribute: <#7bd88f>Add Attribute
+      attribute-name: <#ffd166><attribute>
+      minimum-lore: '<#8b9bb4>Required Minimum: <white><value>'
+      key-lore: '<#8b9bb4>Key: <white><id>'
     min-efficiency:
-      title: "<dark_gray>Min Efficiency"
-      adjust-remove-levels: "Remove <amount> Level"
-      adjust-add-levels: "Add <amount> Level"
-      display-name: "<#ffd166>Required Efficiency Level"
-      display-lore: "<white>Level <level>"
-      toggle-label: "Min Efficiency"
+      title: <dark_gray>Min Efficiency
+      adjust-remove-levels: Remove <amount> Level
+      adjust-add-levels: Add <amount> Level
+      display-name: <#ffd166>Required Efficiency Level
+      display-lore: <white>Level <level>
+      toggle-label: Min Efficiency
     min-enchantments:
-      title: "<dark_gray>Min Enchantments"
-      toggle-label: "Min Enchantments"
-      add-enchantment: "<#7bd88f>Add Enchantment"
-      enchantment-name: "<#ffd166><enchantment>"
-      level-lore: "<#8b9bb4>Required Level: <white><level>"
-      left-click-increase: "<#8b9bb4>Left click to increase level"
-      right-click-decrease: "<#8b9bb4>Right click to decrease level"
+      title: <dark_gray>Min Enchantments
+      toggle-label: Min Enchantments
+      add-enchantment: <#7bd88f>Add Enchantment
+      enchantment-name: <#ffd166><enchantment>
+      level-lore: '<#8b9bb4>Required Level: <white><level>'
+      left-click-increase: <#8b9bb4>Left click to increase level
+      right-click-decrease: <#8b9bb4>Right click to decrease level
     mine-requirements:
-      title: "<dark_gray>Mine Requirements: <#ffd166><mine>"
-      add-requirement: "<#7bd88f>Add Requirement"
-      efficiency-enabled: "<white>Min Efficiency: <#7bd88f>Enabled"
-      efficiency-disabled: "<white>Min Efficiency: <#ef6f6c>Disabled"
-      efficiency-lore: "<#8b9bb4>Requires Level <white><level>"
-      enchantments-enabled: "<white>Min Enchantments: <#7bd88f>Enabled"
-      enchantments-disabled: "<white>Min Enchantments: <#ef6f6c>Disabled"
-      enchantment-line: "<#8b9bb4>- <white><enchantment>"
-      attributes-enabled: "<white>Min Attributes: <#7bd88f>Enabled"
-      attributes-disabled: "<white>Min Attributes: <#ef6f6c>Disabled"
-      attribute-line: "<#8b9bb4>- <white><attribute> <#8b9bb4>min <white><value>"
-      permission-enabled: "<white>Permission: <#7bd88f>Enabled"
-      permission-disabled: "<white>Permission: <#ef6f6c>Disabled"
-      permission-lore: "<#8b9bb4>Node: <white><node>"
-      unknown-requirement: "<white><type>"
+      title: '<dark_gray>Mine Requirements: <#ffd166><mine>'
+      add-requirement: <#7bd88f>Add Requirement
+      efficiency-enabled: '<white>Min Efficiency: <#7bd88f>Enabled'
+      efficiency-disabled: '<white>Min Efficiency: <#ef6f6c>Disabled'
+      efficiency-lore: <#8b9bb4>Requires Level <white><level>
+      enchantments-enabled: '<white>Min Enchantments: <#7bd88f>Enabled'
+      enchantments-disabled: '<white>Min Enchantments: <#ef6f6c>Disabled'
+      enchantment-line: <#8b9bb4>- <white><enchantment>
+      attributes-enabled: '<white>Min Attributes: <#7bd88f>Enabled'
+      attributes-disabled: '<white>Min Attributes: <#ef6f6c>Disabled'
+      attribute-line: <#8b9bb4>- <white><attribute> <#8b9bb4>min <white><value>
+      permission-enabled: '<white>Permission: <#7bd88f>Enabled'
+      permission-disabled: '<white>Permission: <#ef6f6c>Disabled'
+      permission-lore: '<#8b9bb4>Node: <white><node>'
+      unknown-requirement: <white><type>
     permission-requirement:
-      title: "<dark_gray>Permission Requirement"
-      set-node-name: "<#ffd166>Set Permission Node"
-      set-node-lore: "<#8b9bb4>Click, then type it in chat"
-      current-node-name: "<#ffd166>Current Node"
-      current-node-lore: "<white><node>"
-      toggle-label: "Permission Requirement"
+      title: <dark_gray>Permission Requirement
+      set-node-name: <#ffd166>Set Permission Node
+      set-node-lore: <#8b9bb4>Click, then type it in chat
+      current-node-name: <#ffd166>Current Node
+      current-node-lore: <white><node>
+      toggle-label: Permission Requirement
     reset-percentage:
-      title: "<dark_gray>Reset At Percentage"
-      adjust-remove: "Remove <amount>% from Reset Threshold"
-      adjust-add: "Add <amount>% to Reset Threshold"
-      display-name: "<#ffd166>Reset Threshold"
-      display-lore: "<white><percent>% left"
-      toggle-label: "Reset At Percentage"
+      title: <dark_gray>Reset At Percentage
+      adjust-remove: Remove <amount>% from Reset Threshold
+      adjust-add: Add <amount>% to Reset Threshold
+      display-name: <#ffd166>Reset Threshold
+      display-lore: <white><percent>% left
+      toggle-label: Reset At Percentage
     reset-requirements:
-      title: "<dark_gray>Reset Requirements: <#ffd166><mine>"
-      add-requirement: "<#7bd88f>Add Requirement"
-      time-reset-name: "<#ffd166>Time Reset"
-      time-reset-lore: "<#8b9bb4>Resets every <white><seconds>s"
-      percent-reset-enabled: "<white>Percent Reset: <#7bd88f>Enabled"
-      percent-reset-disabled: "<white>Percent Reset: <#ef6f6c>Disabled"
-      percent-reset-lore: "<#8b9bb4>Resets at <white><percent>% left"
-      unknown-requirement: "<white><type>"
+      title: '<dark_gray>Reset Requirements: <#ffd166><mine>'
+      add-requirement: <#7bd88f>Add Requirement
+      time-reset-name: <#ffd166>Time Reset
+      time-reset-lore: <#8b9bb4>Resets every <white><seconds>s
+      percent-reset-enabled: '<white>Percent Reset: <#7bd88f>Enabled'
+      percent-reset-disabled: '<white>Percent Reset: <#ef6f6c>Disabled'
+      percent-reset-lore: <#8b9bb4>Resets at <white><percent>% left
+      unknown-requirement: <white><type>
     reset-time:
-      title: "<dark_gray>Change Reset Time"
-      adjust-remove: "Remove <amount> seconds from Reset Time"
-      adjust-add: "Add <amount> seconds to Reset Time"
-      display-name: "<#ffd166>Reset Time"
-      display-lore: "<white><seconds>s"
-
+      title: <dark_gray>Change Reset Time
+      adjust-remove: Remove <amount> seconds from Reset Time
+      adjust-add: Add <amount> seconds to Reset Time
+      display-name: <#ffd166>Reset Time
+      display-lore: <white><seconds>s
+  
   settings:
     mine-settings:
-      title: "<dark_gray>Settings: <#ffd166><mine>"
-      general-section-label: "<#ffd166>General"
-      mining-section-label: "<#ffd166>Mining"
-      reset-warnings-section-label: "<#ffd166>Reset"
-      warnings-section-label: "<#ffd166>Warnings"
-      mine-enabled-label: "Mine Enabled"
-      mine-enabled-description: "Master switch - disabled mines never reset."
-      teleport-players-label: "Teleport Players"
-      teleport-players-description: "Teleport players out of the mine before a reset."
-      normal-drops-label: "Normal Drops"
-      normal-drops-description: "Broken blocks drop their vanilla items."
-      auto-pickup-label: "Auto Pickup"
-      auto-pickup-description: "Drops go straight into the player's inventory."
-      auto-smelt-label: "Auto Smelt"
-      auto-smelt-description: "Drops are smelted like in a furnace."
-      fortune-label: "Fortune"
-      fortune-description: "Fortune on the tool multiplies item drops."
-      replace-mode-label: "Replace Mode"
-      replace-mode-description: "Reset overwrites every block, not just air."
-      use-physics-label: "Use Physics"
-      use-physics-description: "Placed blocks trigger physics updates."
-      warn-global-label: "Warn Global"
-      warn-global-description: "Broadcast reset warnings to the whole server."
-      warn-near-label: "Warn Near"
-      warn-near-description: "Warn only players near the mine before a reset."
+      title: '<dark_gray>Settings: <#ffd166><mine>'
+      general-section-label: <#ffd166>General
+      mining-section-label: <#ffd166>Mining
+      reset-warnings-section-label: <#ffd166>Reset
+      warnings-section-label: <#ffd166>Warnings
+      mine-enabled-label: Mine Enabled
+      mine-enabled-description: Master switch - disabled mines never reset.
+      teleport-players-label: Teleport Players
+      teleport-players-description: Teleport players out of the mine before a reset.
+      normal-drops-label: Normal Drops
+      normal-drops-description: Broken blocks drop their vanilla items.
+      auto-pickup-label: Auto Pickup
+      auto-pickup-description: Drops go straight into the player's inventory.
+      auto-smelt-label: Auto Smelt
+      auto-smelt-description: Drops are smelted like in a furnace.
+      fortune-label: Fortune
+      fortune-description: Fortune on the tool multiplies item drops.
+      replace-mode-label: Replace Mode
+      replace-mode-description: Reset overwrites every block, not just air.
+      use-physics-label: Use Physics
+      use-physics-description: Placed blocks trigger physics updates.
+      warn-global-label: Warn Global
+      warn-global-description: Broadcast reset warnings to the whole server.
+      warn-near-label: Warn Near
+      warn-near-description: Warn only players near the mine before a reset.
+      custom-mining-label: Custom Mining
+      custom-mining-description: Break time from block Strength and Mining Speed,
+        server-side.
+      regen-only-label: Regen Only
+      regen-only-description: No time/percent resets; blocks only regenerate one by
+        one.
     reset-settings:
-      title: "<dark_gray>Reset Settings"
-      reset-time-name: "<#ffd166>Reset Time (Timed)"
-      reset-time-lore: "<white><value>"
-      reset-percentage-name: "<#ffd166>Reset At Percentage"
-      reset-percentage-enabled-lore: "<#7bd88f><percent>% left (Enabled)"
-      reset-percentage-disabled-lore: "<#ef6f6c>Disabled"
+      title: <dark_gray>Reset Settings
+      reset-time-name: <#ffd166>Reset Time (Timed)
+      reset-time-lore: <white><value>
+      reset-percentage-name: <#ffd166>Reset At Percentage
+      reset-percentage-enabled-lore: <#7bd88f><percent>% left (Enabled)
+      reset-percentage-disabled-lore: <#ef6f6c>Disabled
     warn-distance:
-      title: "<dark_gray>Change Warn Distance"
-      warn-distance-name: "<#ffd166>Warn Distance"
-      warn-distance-lore: "<white><amount> Blocks"
-      remove-label: "Remove <amount> from Warn Distance"
-      add-label: "Add <amount> to Warn Distance"
+      title: <dark_gray>Change Warn Distance
+      warn-distance-name: <#ffd166>Warn Distance
+      warn-distance-lore: <white><amount> Blocks
+      remove-label: Remove <amount> from Warn Distance
+      add-label: Add <amount> to Warn Distance
     warn-seconds:
-      title: "<dark_gray>Warn Seconds"
-      toggle-label: "<seconds> Warn Seconds"
-      summary-name: "<#ffd166>Warn Times"
-      summary-lore: "<#8b9bb4>Warns at: <white><seconds>"
+      title: <dark_gray>Warn Seconds
+      toggle-label: <seconds> Warn Seconds
+      summary-name: <#ffd166>Warn Times
+      summary-lore: '<#8b9bb4>Warns at: <white><seconds>'
     warn-settings:
-      title: "<dark_gray>Warn Settings"
-      warn-seconds-name: "<#ffd166>Warn Seconds"
-      warn-seconds-lore: "<#8b9bb4>Choose when reset warnings are sent"
-      warn-distance-name: "<#ffd166>Warn Distance"
-      warn-distance-lore: "<#8b9bb4>Current: <white><amount> blocks"
+      title: <dark_gray>Warn Settings
+      warn-seconds-name: <#ffd166>Warn Seconds
+      warn-seconds-lore: <#8b9bb4>Choose when reset warnings are sent
+      warn-distance-name: <#ffd166>Warn Distance
+      warn-distance-lore: '<#8b9bb4>Current: <white><amount> blocks'
+  mining:
+    common:
+      value: '<#8b9bb4>Current: <white><value>'
+      number-hint: <dark_gray>Left +<small> · Right -<small> · Shift ±<big>
+      type-hint: <dark_gray>Press Q (drop key) to type a value
+      cycle-hint: <dark_gray>Click to change
+      open-hint: <dark_gray>Click to open
+      pick-hint: <dark_gray>Click, then click a block in your inventory
+      picking: <#7bd88f>Now click a block in your inventory below.
+      text-prompt: <#ffd166>Type the new value in chat, 'none' to clear it, or 'cancel'.
+      auto: Auto
+      none: None
+      any: Any tool
+      saved: <#7bd88f>Saved.
+    profile:
+      title: '<dark_gray>Mining Profile: <#ffd166><block>'
+      info-name: <#ffd166><block>
+      source-mine: '<#8b9bb4>Profile: <white>this mine''s own'
+      source-global: '<#8b9bb4>Profile: <white>global <dark_gray>(changing anything
+        makes a copy for this mine)'
+      source-global-edit: '<#8b9bb4>Profile: <white>global <dark_gray>(applies to
+        every mine)'
+      source-none: '<#8b9bb4>Profile: <white>none <dark_gray>(vanilla behaviour, auto
+        strength)'
+      custom-mining-off: '<#ef6f6c>Custom Mining is off in this mine: Strength, Hardness
+        and tool only apply once it is on (Mine Settings).'
+      preset-name: '<#ffd166>Preset: <white><preset>'
+      preset-lore: <#8b9bb4>Strength <white><strength><#8b9bb4>, Hardness <white><hardness><#8b9bb4>,
+        tool <white><tool>
+      preset-click: <dark_gray>Click to apply (fine-tune below after)
+      strength-name: Strength
+      strength-description: 'How long the block takes: Mining Speed is removed from
+        it every tick. 0 = instant.'
+      strength-auto: '<#8b9bb4>Auto: vanilla hardness × <white><multiplier> <#8b9bb4>=
+        <white><value>'
+      break-time: <#7bd88f>≈ <white><seconds>s <#7bd88f>with your <white><tool>
+      auto-name: <#ffd166>Use Auto Strength
+      auto-lore: <#8b9bb4>Strength follows the block's vanilla hardness
+      unbreakable-name: <#ef6f6c>Unbreakable
+      hardness-name: Hardness
+      hardness-description: Breaking Power a tool needs to mine this block.
+      tool-name: Best Tool
+      tool-description: Only this tool type can mine it. Right click to type a custom
+        type.
+      xp-min-name: XP Min
+      xp-max-name: XP Max
+      xp-description: XP dropped when mined. Max 0 keeps vanilla XP.
+      sound-name: Break Sound
+      sound-description: Extra sound when mined, e.g. block.amethyst_block.break.
+        Click to type.
+      regen-name: Regeneration
+      regen-description: Turn into a temporary block and come back later.
+      spread-name: Mining Spread
+      spread-description: Which nearby blocks Mining Spread may also break.
+      simulate-name: Simulate Drops
+      simulate-description: Roll this block's drops many times to check chances.
+      copy-name: <#ffd166>Copy / Paste
+      copy-lore-1: '<#8b9bb4>Left: copy this profile'
+      copy-lore-2: '<#8b9bb4>Right: paste onto this block'
+      copy-lore-3: '<#8b9bb4>Shift-right: paste onto every block of this mine'
+      copied: <#7bd88f>Profile copied.
+      nothing-copied: <#ef6f6c>Copy a profile first.
+      pasted-all: <#7bd88f>Pasted onto <white><count> <#7bd88f>blocks.
+      delete-name: <#ef6f6c>Delete Profile
+      delete-lore: <#8b9bb4>Go back to the global profile / vanilla
+    regen:
+      title: '<dark_gray>Regeneration: <#ffd166><block>'
+      enabled-label: Regeneration
+      enabled-description: Mined blocks turn into the temporary block and come back.
+      primary-label: <#ffd166>Primary
+      primary-lore: <#8b9bb4>Used every time, unless the alternate rolls
+      alternate-label: Alternate
+      alternate-description: Sometimes come back as something else (e.g. a rare ore).
+      result-name: Comes Back As
+      result-description: 'Left: same block / mine mix · Right: pick from inventory'
+      temp-name: Temporary Block
+      temp-description: 'Shown while waiting. Left: Bedrock/Air/Cobblestone · Right:
+        pick'
+      seconds-name: Seconds
+      seconds-description: How long until the block comes back.
+      chance-name: Alternate Chance %
+      chance-description: Chance the alternate is used instead of the primary.
+      same-block: Same block
+      mine-mix: Roll from the mine's mix
+    spread:
+      title: '<dark_gray>Mining Spread: <#ffd166><block>'
+      enabled-label: Mining Spread
+      enabled-description: Tools with Mining Spread also break connected blocks.
+      resistance-name: Resistance
+      resistance-description: Mining Spread is divided by this. 2 = spreads half as
+        far.
+      info-name: <#ffd166>Compatible Blocks
+      info-lore-1: <#8b9bb4>The same block always counts.
+      info-lore-2: <#8b9bb4>Click a block in your inventory to add it.
+      compatible-lore: <#ef6f6c>Click to remove
+    simulator:
+      title: '<dark_gray>Simulate: <#ffd166><block>'
+      run-name: <#ffd166>Simulate <white><times> <#ffd166>breaks
+      run-lore: <#8b9bb4>Uses your current tool and stats
+      total-lore: '<#8b9bb4>Total: <white><total>'
+      average-lore: '<#8b9bb4>Per break: <white><average>'
+      empty-name: <#ef6f6c>Nothing dropped
+      empty-lore: <#8b9bb4>Add Item Drop actions to this block first.
+    extra-drops:
+      title: <dark_gray>Extra Drops
+      linked: '<#7bd88f>✔ Linked <dark_gray>(rolls #<order> before this drop)'
+      not-linked: <#8b9bb4>✘ Not linked
+      chance: '<#8b9bb4>Chance: <white><percent>%'
+      click: <dark_gray>Click to link or unlink
+      explain: '<#8b9bb4>Tip: mark linked drops ''Only As Extra'' so they don''t also
+        roll alone.'
+    overview:
+      title: '<dark_gray>Custom Mining: <#ffd166><mine>'
+      strength-line: '<#8b9bb4>Strength: <white><value>'
+      hardness-line: '<#8b9bb4>Hardness: <white><value>'
+      tool-line: '<#8b9bb4>Best tool: <white><value>'
+      regen-line: '<#8b9bb4>Regeneration: <white><value>'
+      source-line: '<#8b9bb4>Profile: <white><value>'
+      click-line: <dark_gray>Click to edit
+      custom-label: Custom Mining
+      custom-description: Break time from Strength and Mining Speed, server-side.
+      apply-name: <#ffd166>Apply <white><preset> <#ffd166>to all blocks
+      apply-lore: <#8b9bb4>Sets Strength, Hardness and tool of every block here
+      'yes': 'On'
+      'no': 'Off'
+      own: this mine
+      global: global
+    regen-status:
+      title: '<dark_gray>Regeneration: <#ffd166><mine>'
+      info-name: <#ffd166>Waiting Blocks
+      info-count: '<#8b9bb4>Waiting: <white><count>'
+      info-next: '<#8b9bb4>Next in: <white><seconds>s'
+      info-how: '<#8b9bb4>Set it up per block: Edit Blocks → block → Regeneration.'
+      regen-only-label: Regen Only
+      regen-only-description: Skip time and percent resets; blocks only come back
+        one by one.
+      now-name: <#7bd88f>Regenerate All Now
+      now-lore: <#8b9bb4>Every waiting block comes back immediately
+      clear-name: <#ef6f6c>Forget Waiting Blocks
+      clear-lore: <#8b9bb4>They stay as they are until the next reset
+      blocks-name: <#ffd166>Block Profiles
+      blocks-lore: <#8b9bb4>See which blocks regenerate
+    settings:
+      title: <dark_gray>Mining Settings
+      display-name: Progress Display
+      display-description: Where the mining progress is shown.
+      color-name: Boss Bar Color
+      color-description: Color of the progress boss bar.
+      range-name: Crack Range
+      range-description: Players within this many blocks see the cracks.
+      multiple-label: Pause & Resume
+      multiple-description: Stop mining a block and come back without losing progress.
+      limit-name: Blocks Holding Progress
+      limit-description: How many blocks per player keep their progress.
+      reset-name: Progress Timeout (s)
+      reset-description: A paused block loses its progress after this.
+      swap-label: Tool Swapping
+      swap-description: Keep progress when switching tools mid-break.
+      fortune-name: Fortune Mode
+      fortune-description: Vanilla multiplier, or Mining Fortune (every 100 = +1x).
+      per-level-name: Mining Fortune per Fortune Level
+      per-level-description: Each Fortune enchant level adds this much Mining Fortune.
+      divisor-name: Mining Fortune per Multiplier
+      divisor-description: This much Mining Fortune adds one more drop multiple.
+      chance-name: Drop Chance Bonus
+      chance-description: 'Multiply: 10% +20% = 12%. Add: 10% +20% = 30%.'
+      telekinesis-label: Telekinesis XP
+      telekinesis-description: Telekinesis tools also send XP straight to the player.
+      spread-name: Mining Spread per Block
+      spread-description: This much Mining Spread breaks one more block.
+      cap-name: Mining Spread Cap
+      cap-description: Mining Spread above this is ignored.
+      auto-name: Auto Strength Multiplier
+      auto-description: Blocks without a set Strength use vanilla hardness × this.
+      modifiers-name: Efficiency, Haste & Fatigue
+      modifiers-description: How enchantments and effects change Mining Speed.
+      profiles-name: Global Block Profiles
+      profiles-description: Profiles used in every mine (profiles.yml).
+      tools-name: Default Tool Stats
+      tools-description: Mining stats of every vanilla tool (tools.yml).
+    modifiers:
+      title: <dark_gray>Efficiency, Haste & Fatigue
+      enabled-description: Whether it changes Mining Speed at all.
+      type-name: Effect Type
+      type-description: 'Constant: +amount per level. Percent: +amount×100% per level.'
+      amount-name: Amount per Level
+      amount-description: 'Percent uses fractions: 0.25 = 25% per level.'
+      efficiency-name: <#ffd166>Efficiency
+      haste-name: <#ffd166>Haste
+      fatigue-name: <#ffd166>Mining Fatigue
+      fatigue-lore: <#8b9bb4>Removes Mining Speed instead of adding it
+    global-profiles:
+      title: <dark_gray>Global Block Profiles
+      strength-line: '<#8b9bb4>Strength: <white><value> <dark_gray>· <#8b9bb4>Hardness:
+        <white><hardness>'
+      add-name: <#7bd88f>Add a Block
+      add-lore: <#8b9bb4>Click a block in your inventory to give it a global profile
+    default-tools:
+      title: <dark_gray>Default Tool Stats
+      stats-line: <#8b9bb4>Speed <white><speed> <dark_gray>· <#8b9bb4>Power <white><power>
+        <dark_gray>· <#8b9bb4>Type <white><type>
+      hand-name: <#ffd166>Empty Hand / Other Items
+      add-name: <#7bd88f>Add an Item
+      add-lore: <#8b9bb4>Click an item in your inventory to give its material default
+        stats
+    tool-stats:
+      item-title: '<dark_gray>Tool Stats: <#ffd166>held item'
+      default-title: '<dark_gray>Default Stats: <#ffd166><key>'
+      inherited: <dark_gray>(from tools.yml defaults)
+      tool-description: Blocks with a Best Tool need this type. Right click to type
+        a custom one.
+      item-type-name: Item Type
+      item-type-description: 'Tool: counts when held. Armor/Offhand: in that slot.
+        Accessory: anywhere in the inventory.'
+      clear-name: <#ef6f6c>Clear All Stats
+      clear-lore: <#8b9bb4>Back to the material's defaults
+      preview-lore: <#8b9bb4>This is how the item looks now
+      must-hold: <#ef6f6c>Hold the item you want to edit.
+      speed-description: Strength removed from a block every tick.
+      power-description: Must be at least a block's Hardness.
+      fortune-description: Counts like extra Fortune enchantment levels.
+      mining-fortune-description: Every 100 adds one more drop multiple (Mining Fortune
+        mode).
+      spread-description: Every 100 also breaks one connected block.
+      xp-description: Extra XP per mined block.
+      chance-description: Raises custom drop chances, in %.
+      rolls-description: Custom drops roll this many extra times.
+      telekinesis-description: Drops (and XP) go straight to the inventory.
+      silk-description: Counts as Silk Touch for silk-touch-only drops.
+    player-stats:
+      title: '<dark_gray>Mining Stats: <#ffd166><player>'
+      head-lore: <#8b9bb4>From the held tool, gear, enchantments and effects
+      value-lore: '<#8b9bb4>Value: <white><value>'

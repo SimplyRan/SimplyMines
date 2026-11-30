@@ -1,7 +1,6 @@
 package me.simplyran.simplymines.gui.menus.actions;
 
 import dev.triumphteam.gui.guis.Gui;
-import me.simplyran.simplymines.SimplyMines;
 import me.simplyran.simplymines.actions.impl.CommandAction;
 import me.simplyran.simplymines.actions.impl.EconomyAction;
 import me.simplyran.simplymines.actions.impl.ItemDropAction;
@@ -58,7 +57,7 @@ public class AddBlockActionGUI extends Menu {
         gui.setItem(2, 7, Btn.of(Material.GOLD_INGOT, economyName)
                 .lore(economyLore)
                 .onClick(event -> {
-                    EconomyAction action = new EconomyAction(SimplyMines.getEconomy(), 0);
+                    EconomyAction action = new EconomyAction(0);
                     mine.addAction(block, action);
                     reopenLater(() -> services.guiManager().getEditEconomyActionGUI().open(player, block, mine, action));
                 })

@@ -12,7 +12,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +30,7 @@ public class BlockDropItemListener implements Listener {
         Location location = event.getBlock().getLocation();
         Player player = event.getPlayer();
 
-        BasicMine mine = findMine(location);
+        BasicMine mine = mineManager.getMineAt(location);
         if (mine == null) return;
 
         boolean smelt = mine.canAutoSmelt(player);
@@ -65,14 +64,6 @@ public class BlockDropItemListener implements Listener {
                 DropUtils.dropAt(item.getLocation(), extra);
             }
         }
-    }
-
-    @Nullable
-    private BasicMine findMine(Location location) {
-        for (BasicMine mine : mineManager.getMines()) {
-            if (mine.isEnabled() && mine.isInsideMine(location)) return mine;
-        }
-        return null;
     }
 
 }

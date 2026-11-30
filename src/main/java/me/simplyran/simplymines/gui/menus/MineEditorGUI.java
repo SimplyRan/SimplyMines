@@ -46,6 +46,13 @@ public class MineEditorGUI extends Menu {
     private final ConfigData<String> infoCorner2 = lang(PATH + "info-lore.corner-2", "<#ffd166>Corner 2");
     private final ConfigData<String> infoCoords = lang(PATH + "info-lore.coords", "<#8b9bb4>X <white><x>  <#8b9bb4>Y <white><y>  <#8b9bb4>Z <white><z>");
 
+    private final ConfigData<String> customMiningName = lang(PATH + "custom-mining-name", "Custom Mining");
+    private final ConfigData<String> customMiningLore = lang(PATH + "custom-mining-lore", "Strength, Hardness and tools per block (<state>)");
+    private final ConfigData<String> regenName = lang(PATH + "regen-name", "Regeneration");
+    private final ConfigData<String> regenLore = lang(PATH + "regen-lore", "<count> block(s) waiting to come back");
+    private final ConfigData<String> stateOn = lang(PATH + "state-on", "on");
+    private final ConfigData<String> stateOff = lang(PATH + "state-off", "off");
+
     public MineEditorGUI(MenuServices services) {
         super(services);
     }
@@ -63,6 +70,14 @@ public class MineEditorGUI extends Menu {
                 () -> services.mineManager().saveMineAsync(mine));
 
         gui.setItem(2, 5, buildInfo(mine, mineName));
+
+        gui.setItem(2, 3, linkButton(Material.DIAMOND_PICKAXE, MessageUtils.format(customMiningName),
+                MessageUtils.format(customMiningLore, "state", MessageUtils.plainFormat(mine.isCustomMining() ? stateOn : stateOff)),
+                () -> guiManager.getMineMiningOverviewGUI().open(player, mine)));
+
+        gui.setItem(2, 7, linkButton(Material.MOSSY_COBBLESTONE, MessageUtils.format(regenName),
+                MessageUtils.format(regenLore, "count", String.valueOf(mine.getPendingRegens().size())),
+                () -> guiManager.getMineRegenStatusGUI().open(player, mine)));
 
         gui.setItem(3, 3, Btn.of(ItemUtils.getItemStackFromName(mine.getMainMaterial()), MessageUtils.format(editBlocksName))
                 .lore(buildBlocksLore(mine))

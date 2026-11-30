@@ -37,7 +37,7 @@ public final class MineChunkIndex {
     /** What a mine looked like when it was indexed, used to detect changes. */
     private record Snapshot(BoxedRegion region, boolean enabled) {}
 
-    private final Map<World, WorldIndex> worlds = new HashMap<>();
+    private final Map<String, WorldIndex> worlds = new HashMap<>();
     private final Map<BasicMine, Snapshot> indexed = new IdentityHashMap<>();
     private int distance = 0;
 
@@ -69,10 +69,9 @@ public final class MineChunkIndex {
             boolean enabled = mine.isEnabled();
             indexed.put(mine, new Snapshot(region, enabled));
 
-            World world = region.getWorld();
-            if (world == null || !enabled) continue;
+            if (!enabled) continue;
 
-            WorldIndex index = worlds.computeIfAbsent(world, w -> new WorldIndex());
+            WorldIndex index = worlds.computeIfAbsent(region.getWorldName(), w -> new WorldIndex());
 
             int minCx = (region.getMinX() - distance) >> 4, maxCx = (region.getMaxX() + distance) >> 4;
             int minCz = (region.getMinZ() - distance) >> 4, maxCz = (region.getMaxZ() + distance) >> 4;
@@ -104,7 +103,7 @@ public final class MineChunkIndex {
      */
     @Nullable
     public BasicMine find(@NotNull World world, double x, double y, double z) {
-        WorldIndex index = worlds.get(world);
+        WorldIndex index = worlds.get(world.getName());
         if (index == null) return null;
 
         BasicMine best = null;

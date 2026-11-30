@@ -183,6 +183,12 @@ public class ActionBarManager implements Runnable {
                 BasicMine mine = index.find(player.getWorld(), player.getX(), player.getY(), player.getZ());
                 if (mine == null) continue;
                 if (!player.hasPermission(Permissions.SEE_ACTIONBAR)) continue;
+                // The Custom Mining progress bar owns the action bar while the player is mining a block.
+                me.simplyran.simplymines.mining.MiningModule module = me.simplyran.simplymines.mining.MiningModule.get();
+                if (module != null && module.getSessions().usesActionBar(player)) {
+                    seen.add(player.getUniqueId());
+                    continue;
+                }
 
                 try {
                     View view = views.get(mine);
@@ -236,8 +242,8 @@ public class ActionBarManager implements Runnable {
     }
 
     private View buildView(BasicMine mine, long now) {
-        long total = mine.getRegion().getBlockCount();
-        long left = Math.max(0, total - mine.getBlocksBroken());
+        long total = mine.getTotalMineableBlocks();
+        long left = mine.getBlocksLeft();
 
         TimeResetRequirement timer = mine.getResetRequirement(TimeResetRequirement.class);
         if (timer == null) {

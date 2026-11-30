@@ -54,11 +54,15 @@ public class TimeResetRequirement implements IResetRequirement {
 
     @Override
     public List<Pair<String, Object>> serialize() {
-        return List.of(Pair.of("reset_time", resetTime));
+        return List.of(Pair.of("reset_time", resetTime), Pair.of("last_reset", lastReset));
     }
 
     public static IResetRequirement deserialize(BasicMine mine, JsonObject json) {
-        return new TimeResetRequirement(json.get("reset_time").getAsInt());
+        TimeResetRequirement requirement = new TimeResetRequirement(json.get("reset_time").getAsInt());
+        if (json.has("last_reset")) {
+            requirement.lastReset = json.get("last_reset").getAsLong();
+        }
+        return requirement;
     }
 
 
