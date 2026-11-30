@@ -21,6 +21,7 @@ public class RegionResetWorkload implements Workload {
     private final int minY, minZ, maxX, maxY, maxZ;
     private final boolean onlyReplaceAir;
     private final Supplier<IBlock> blockPicker;
+    private final Runnable onComplete;
 
     private int x, y, z;
 
@@ -29,7 +30,8 @@ public class RegionResetWorkload implements Workload {
                                int minX, int minY, int minZ,
                                int maxX, int maxY, int maxZ,
                                boolean onlyReplaceAir,
-                               Supplier<IBlock> blockPicker) {
+                               Supplier<IBlock> blockPicker,
+                               Runnable onComplete) {
         this.workloadRunnable = workloadRunnable;
         this.minY = minY;
         this.minZ = minZ;
@@ -38,6 +40,7 @@ public class RegionResetWorkload implements Workload {
         this.maxZ = maxZ;
         this.onlyReplaceAir = onlyReplaceAir;
         this.blockPicker = blockPicker;
+        this.onComplete = onComplete;
         this.x = minX;
         this.y = minY;
         this.z = minZ;
@@ -46,13 +49,20 @@ public class RegionResetWorkload implements Workload {
 
     @Override
     public void compute() {
+        if (location.getWorld() == null || !location.isWorldLoaded()) {
+            onComplete.run();
+            return;
+        }
+
         location.set(x, y, z);
         if (!onlyReplaceAir || location.getBlock().isEmpty()) {
             blockPicker.get().place(location);
         }
 
         if (advance()) {
-            workloadRunnable.addWorkload(this);
+            workloadRunnable.requeue(this);
+        } else {
+            onComplete.run();
         }
     }
 

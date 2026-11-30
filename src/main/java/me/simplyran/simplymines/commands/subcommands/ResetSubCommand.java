@@ -20,10 +20,13 @@ public class ResetSubCommand implements SubCommand {
 
     private final ConfigData<String> mineReset = ConfigFactory.newConfigData(
             "messages.mine-reset", "<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Mine <white><mine> <#7bd88f>has been reset.");
+    private final ConfigData<String> mineNotReset = ConfigFactory.newConfigData(
+            "messages.mine-not-reset", "<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Mine <white><mine> <#ef6f6c>can't reset now: it is already resetting, has no blocks, or its world isn't loaded.");
 
     public ResetSubCommand(@NotNull MineManager mineManager, @NotNull ConfigManager configManager) {
         this.mineManager = mineManager;
         configManager.registerLang(mineReset);
+        configManager.registerLang(mineNotReset);
     }
 
     @Override
@@ -58,8 +61,11 @@ public class ResetSubCommand implements SubCommand {
 
         BasicMine mine = mineManager.getMine(mineName);
         if (mine != null) {
-            mine.reset(true);
-            sender.sendMessage(MessageUtils.format(sender, mineReset, "mine", mineName));
+            if (mine.reset(true)) {
+                sender.sendMessage(MessageUtils.format(sender, mineReset, "mine", mine.getName()));
+            } else {
+                sender.sendMessage(MessageUtils.format(sender, mineNotReset, "mine", mine.getName()));
+            }
         } else {
             sender.sendMessage(MessageUtils.format(sender, CommandText.MINE_NOT_FOUND, "mine", mineName));
         }

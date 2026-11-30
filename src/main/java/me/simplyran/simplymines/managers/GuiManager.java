@@ -4,6 +4,9 @@ import lombok.Getter;
 import me.simplyran.simplymines.SimplyMines;
 import me.simplyran.simplymines.gui.MenuCommonText;
 import me.simplyran.simplymines.gui.MenuServices;
+import me.simplyran.simplymines.gui.MiningMenuText;
+import me.simplyran.simplymines.gui.menus.mining.*;
+import me.simplyran.simplymines.mining.MiningModule;
 import me.simplyran.simplymines.gui.buttons.ToggleButton;
 import me.simplyran.simplymines.gui.menus.*;
 import me.simplyran.simplymines.gui.menus.actions.*;
@@ -43,12 +46,26 @@ public class GuiManager {
     private final EditItemDropActionGUI editItemDropActionGUI;
     private final EditCommandActionGUI editCommandActionGUI;
     private final EditEconomyActionGUI editEconomyActionGUI;
+    private final BlockProfileGUI blockProfileGUI;
+    private final BlockRegenGUI blockRegenGUI;
+    private final BlockSpreadGUI blockSpreadGUI;
+    private final DropSimulatorGUI dropSimulatorGUI;
+    private final ExtraDropsGUI extraDropsGUI;
+    private final MineMiningOverviewGUI mineMiningOverviewGUI;
+    private final MineRegenStatusGUI mineRegenStatusGUI;
+    private final MiningSettingsGUI miningSettingsGUI;
+    private final ModifiersGUI modifiersGUI;
+    private final GlobalProfilesGUI globalProfilesGUI;
+    private final DefaultToolsGUI defaultToolsGUI;
+    private final ToolStatsGUI toolStatsGUI;
+    private final PlayerStatsGUI playerStatsGUI;
 
-    public GuiManager(ConfigManager configManager, SimplyMines plugin, MineManager mineManager) {
+    public GuiManager(ConfigManager configManager, SimplyMines plugin, MineManager mineManager, MiningModule mining) {
         MenuCommonText.register(configManager);
         ToggleButton.register(configManager);
+        MiningMenuText.register(configManager);
 
-        MenuServices services = new MenuServices(configManager, plugin, mineManager, this);
+        MenuServices services = new MenuServices(configManager, plugin, mineManager, this, mining);
 
         this.mainMenuGUI = new MainMenuGUI(services);
         this.mineEditorGUI = new MineEditorGUI(services);
@@ -79,6 +96,19 @@ public class GuiManager {
         this.editItemDropActionGUI = new EditItemDropActionGUI(services);
         this.editCommandActionGUI = new EditCommandActionGUI(services);
         this.editEconomyActionGUI = new EditEconomyActionGUI(services);
+        this.blockProfileGUI = new BlockProfileGUI(services);
+        this.blockRegenGUI = new BlockRegenGUI(services);
+        this.blockSpreadGUI = new BlockSpreadGUI(services);
+        this.dropSimulatorGUI = new DropSimulatorGUI(services);
+        this.extraDropsGUI = new ExtraDropsGUI(services);
+        this.mineMiningOverviewGUI = new MineMiningOverviewGUI(services);
+        this.mineRegenStatusGUI = new MineRegenStatusGUI(services);
+        this.miningSettingsGUI = new MiningSettingsGUI(services);
+        this.modifiersGUI = new ModifiersGUI(services);
+        this.globalProfilesGUI = new GlobalProfilesGUI(services);
+        this.defaultToolsGUI = new DefaultToolsGUI(services);
+        this.toolStatsGUI = new ToolStatsGUI(services);
+        this.playerStatsGUI = new PlayerStatsGUI(services);
     }
 
 }

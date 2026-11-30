@@ -83,7 +83,6 @@ public class ReloadSubCommand implements SubCommand {
     }
 
     private void reloadMines() {
-        workloadRunnable.resetWorkloadDeque();
         mineManager.reloadMines();
     }
 

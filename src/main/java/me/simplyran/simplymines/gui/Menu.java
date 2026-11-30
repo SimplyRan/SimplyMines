@@ -129,6 +129,80 @@ public abstract class Menu {
                 .build();
     }
 
+    /**
+     * A number setting in one slot: left/right click add/remove {@code small}, shift-clicks {@code big},
+     * Q (drop) asks for an exact value in chat. {@code onChange} gets the new value; {@code reopen} redraws.
+     */
+    protected GuiItem numberButton(Player player, Material icon, Component name, Component description, double value,
+                                   double small, double big, DoubleConsumer onChange, Runnable reopen) {
+        Btn btn = Btn.of(icon, name.colorIfAbsent(Palette.ACCENT.color()));
+        if (description != null) btn.lore(description.colorIfAbsent(Palette.MUTED.color()));
+        return btn.lore(MiningMenuText.VALUE, "value", Numbers.plain(value))
+                .lore(MiningMenuText.NUMBER_HINT, "small", Numbers.plain(small), "big", Numbers.plain(big))
+                .lore(MiningMenuText.TYPE_HINT)
+                .onClick(event -> {
+                    switch (event.getClick()) {
+                        case LEFT -> onChange.accept(value + small);
+                        case RIGHT -> onChange.accept(value - small);
+                        case SHIFT_LEFT -> onChange.accept(value + big);
+                        case SHIFT_RIGHT -> onChange.accept(value - big);
+                        case DROP, CONTROL_DROP -> {
+                            promptNumber(player, reopen, onChange);
+                            return;
+                        }
+                        default -> {
+                            return;
+                        }
+                    }
+                    reopen.run();
+                })
+                .build();
+    }
+
+    /** A button that shows a current choice and moves to the next one when clicked. */
+    protected GuiItem cycleButton(Material icon, Component name, Component description, String current, Runnable onNext) {
+        Btn btn = Btn.of(icon, name.colorIfAbsent(Palette.ACCENT.color()));
+        if (description != null) btn.lore(description.colorIfAbsent(Palette.MUTED.color()));
+        return btn.lore(MiningMenuText.VALUE, "value", current)
+                .lore(MiningMenuText.CYCLE_HINT)
+                .onClick(event -> onNext.run())
+                .build();
+    }
+
+    /** A navigation button: name, a short explanation and "Click to open". */
+    protected GuiItem linkButton(Material icon, Component name, Component description, Runnable onClick) {
+        Btn btn = Btn.of(icon, name.colorIfAbsent(Palette.ACCENT.color()));
+        if (description != null) btn.lore(description.colorIfAbsent(Palette.MUTED.color()));
+        return btn.lore(MiningMenuText.OPEN_HINT).onClick(event -> onClick.run()).build();
+    }
+
+    /** Closes the menu, asks for a number in chat, applies it and reopens the menu. */
+    protected void promptNumber(Player player, Runnable reopen, DoubleConsumer setter) {
+        player.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
+        player.sendMessage(MessageUtils.format(player, MenuCommonText.TYPE_VALUE_PROMPT));
+        ChatInputManager.awaitInput(player, input -> {
+            Double value = parseNumber(input);
+            if (value == null && !input.equalsIgnoreCase("cancel")) {
+                player.sendMessage(MessageUtils.format(player, MenuCommonText.TYPE_VALUE_INVALID));
+            }
+            reopenLater(() -> {
+                if (value != null) setter.accept(value);
+                reopen.run();
+            });
+        });
+    }
+
+    /** Closes the menu, asks for text in chat ("none" gives null), applies it and reopens the menu. */
+    protected void promptText(Player player, Runnable reopen, java.util.function.Consumer<String> setter) {
+        player.closeInventory(InventoryCloseEvent.Reason.PLUGIN);
+        player.sendMessage(MessageUtils.format(player, MiningMenuText.TEXT_PROMPT));
+        ChatInputManager.awaitInput(player, input -> reopenLater(() -> {
+            String trimmed = input.trim();
+            if (!trimmed.equalsIgnoreCase("cancel")) setter.accept(trimmed.equalsIgnoreCase("none") || trimmed.isEmpty() ? null : trimmed);
+            reopen.run();
+        }));
+    }
+
     protected GuiItem fineTuneLabel() {
         return Btn.of(Material.AMETHYST_SHARD, MenuCommonText.FINE_TUNE_NAME)
                 .lore(MenuCommonText.FINE_TUNE_LORE)

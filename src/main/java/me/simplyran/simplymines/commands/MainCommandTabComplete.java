@@ -36,16 +36,12 @@ public class MainCommandTabComplete implements TabCompleter {
             return startingWith(names, input);
         }
 
-        if (args.length == 2) {
-            return subCommands.stream()
-                    .filter(sub -> sender.hasPermission(sub.getPermission()))
-                    .filter(sub -> sub.getName().equalsIgnoreCase(args[0]))
-                    .findFirst()
-                    .map(sub -> startingWith(sub.tabcomplete(), args[1]))
-                    .orElse(List.of());
-        }
-
-        return List.of();
+        return subCommands.stream()
+                .filter(sub -> sender.hasPermission(sub.getPermission()))
+                .filter(sub -> sub.getName().equalsIgnoreCase(args[0]))
+                .findFirst()
+                .map(sub -> startingWith(sub.tabcomplete(sender, args), args[args.length - 1]))
+                .orElse(List.of());
     }
 
     private static List<String> startingWith(List<String> options, String input) {

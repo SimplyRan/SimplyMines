@@ -34,8 +34,8 @@ public class RunnableManager implements Runnable{
             //Checking if mine is enabled
             if (!mine.isEnabled()) return;
 
-            //Checking if any reset requirement are satisfied.
-            for (IResetRequirement resetRequirement : mine.getResetRequirements()){
+            //Checking if any reset requirement are satisfied. Regen-only mines come back block by block instead.
+            if (!mine.isRegenOnly()) for (IResetRequirement resetRequirement : mine.getResetRequirements()){
                 if (resetRequirement.isEnabled() && resetRequirement.isSatisfied()) {
                     mine.reset();
 

@@ -15,6 +15,7 @@ import me.simplyran.simplymines.utils.ItemUtils;
 import me.simplyran.simplymines.utils.MessageUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -39,6 +40,13 @@ public class MainMenuGUI extends Menu {
     private final ConfigData<String> resetPercentageEnabled = lang(LORE + "reset-percentage-enabled", "<#8b9bb4>Reset At Percentage: <#7bd88f><percent>% left (Enabled)");
     private final ConfigData<String> resetPercentageDisabled = lang(LORE + "reset-percentage-disabled", "<#8b9bb4>Reset At Percentage: <#ef6f6c>Disabled");
 
+    private final ConfigData<String> miningSettingsName = lang(PATH + "mining-settings-name", "Mining Settings");
+    private final ConfigData<String> miningSettingsLore = lang(PATH + "mining-settings-lore", "Progress bar, Fortune, Mining Spread, enchant effects");
+    private final ConfigData<String> globalProfilesName = lang(PATH + "global-profiles-name", "Global Block Profiles");
+    private final ConfigData<String> globalProfilesLore = lang(PATH + "global-profiles-lore", "Block profiles used in every mine");
+    private final ConfigData<String> defaultToolsName = lang(PATH + "default-tools-name", "Default Tool Stats");
+    private final ConfigData<String> defaultToolsLore = lang(PATH + "default-tools-lore", "Mining Speed and Breaking Power of vanilla tools");
+
     public MainMenuGUI(MenuServices services) {
         super(services);
     }
@@ -47,6 +55,15 @@ public class MainMenuGUI extends Menu {
         PaginatedGui gui = createPaginated(6, MessageUtils.format(title), null, null);
 
         services.mineManager().getMines().forEach(mine -> gui.addItem(buildMineItem(player, mine)));
+
+        if (player.hasPermission("simplymines.admin")) {
+            gui.setItem(6, 4, linkButton(Material.COMPARATOR, MessageUtils.format(miningSettingsName), MessageUtils.format(miningSettingsLore),
+                    () -> services.guiManager().getMiningSettingsGUI().open(player)));
+            gui.setItem(6, 5, linkButton(Material.BOOKSHELF, MessageUtils.format(globalProfilesName), MessageUtils.format(globalProfilesLore),
+                    () -> services.guiManager().getGlobalProfilesGUI().open(player)));
+            gui.setItem(6, 6, linkButton(Material.DIAMOND_PICKAXE, MessageUtils.format(defaultToolsName), MessageUtils.format(defaultToolsLore),
+                    () -> services.guiManager().getDefaultToolsGUI().open(player)));
+        }
 
         gui.open(player);
     }

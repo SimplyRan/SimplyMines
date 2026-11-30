@@ -52,6 +52,11 @@ public class MineSettingsGUI extends Menu {
     private final ConfigData<String> warnNearLabel = lang(PATH + "warn-near-label", "Warn Near");
     private final ConfigData<String> warnNearDescription = lang(PATH + "warn-near-description", "Warn only players near the mine before a reset.");
 
+    private final ConfigData<String> customMiningLabel = lang(PATH + "custom-mining-label", "Custom Mining");
+    private final ConfigData<String> customMiningDescription = lang(PATH + "custom-mining-description", "Break time from block Strength and Mining Speed, server-side.");
+    private final ConfigData<String> regenOnlyLabel = lang(PATH + "regen-only-label", "Regen Only");
+    private final ConfigData<String> regenOnlyDescription = lang(PATH + "regen-only-description", "No time/percent resets; blocks only regenerate one by one.");
+
     public MineSettingsGUI(MenuServices services) {
         super(services);
     }
@@ -70,10 +75,12 @@ public class MineSettingsGUI extends Menu {
         toggle(gui, mine, 3, 5, autoPickupLabel, autoPickupDescription, mine::isAutoPickup, mine::setAutoPickup);
         toggle(gui, mine, 3, 6, autoSmeltLabel, autoSmeltDescription, mine::isAutoSmelt, mine::setAutoSmelt);
         toggle(gui, mine, 3, 7, fortuneLabel, fortuneDescription, mine::isFortuneEnabled, mine::setFortuneEnabled);
+        toggle(gui, mine, 3, 8, customMiningLabel, customMiningDescription, mine::isCustomMining, mine::setCustomMining);
 
         sectionLabel(gui, 4, Material.TNT, resetSectionLabel);
         toggle(gui, mine, 4, 4, replaceModeLabel, replaceModeDescription, mine::isReplaceMode, mine::setReplaceMode);
         toggle(gui, mine, 4, 5, usePhysicsLabel, usePhysicsDescription, mine::isUsePhysics, mine::setUsePhysics);
+        toggle(gui, mine, 4, 6, regenOnlyLabel, regenOnlyDescription, mine::isRegenOnly, mine::setRegenOnly);
 
         sectionLabel(gui, 5, Material.BELL, warningsSectionLabel);
         toggle(gui, mine, 5, 4, warnGlobalLabel, warnGlobalDescription, mine::isWarnGlobal, mine::setWarnGlobal);
