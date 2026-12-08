@@ -145,6 +145,11 @@ messages:
   help-description-stats: Show mining stats
   help-description-simulate: Simulate a block's drops
   help-description-regen: Show, restore or clear waiting regenerations
+  help-description-gui: Switch your menus between the Canvas and classic style
+  gui-canvas: '<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Menus now open in the animated Canvas style.'
+  gui-classic: '<#ffd166>SimplyMines <dark_gray>» <#7bd88f>Menus now open in the classic chest style.'
+  gui-canvas-unavailable: '<#ffd166>SimplyMines <dark_gray>» <#8b9bb4>Canvas menus aren''t available on this server, so the classic menus keep opening.'
+  gui-unknown: '<#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Unknown style <white><input></white>. Use canvas or classic.'
   item:
     must-hold: <#ffd166>SimplyMines <dark_gray>» <#ef6f6c>Hold the item you want to
       edit.
@@ -743,3 +748,382 @@ menus:
       title: '<dark_gray>Mining Stats: <#ffd166><player>'
       head-lore: <#8b9bb4>From the held tool, gear, enchantments and effects
       value-lore: '<#8b9bb4>Value: <white><value>'
+  canvas:
+    common:
+      no-permission: <#ef6f6c>You don't have permission for that.
+      back: Back
+      open: Open
+      enabled: <#7bd88f>Enabled
+      disabled: <#ef6f6c>Disabled
+      resetting: <#ffd166>Resetting...
+      percent: <white><percent>%
+      pack-missing: '  IF YOU SEE THIS DO /sm gui classic'
+      mine-gone: <#ef6f6c>This mine no longer exists.
+      page: <#8b9bb4>Page <white><page></white>/<white><pages>
+      edit: Edit
+      add: + Add
+      remove: Remove
+      confirm: <#ef6f6c>Confirm?
+    main:
+      title: <#ffd166>SimplyMines
+      subtitle: <#8b9bb4><count> mine(s) - live
+      mines: Mines
+      empty: <#8b9bb4>No mines yet. Create one with /sm create.
+      global: Global
+      mining-settings: Mining Settings
+      global-profiles: Block Profiles
+      default-tools: Tool Stats
+    dashboard:
+      title: <#ffd166><mine>
+      preview: Live Preview
+      cut: <#8b9bb4>Cut
+      status: Status
+      blocks-left: <#8b9bb4>Left <white><left><dark_gray>/<white><total>
+      next-reset: <#8b9bb4>Reset in <white><time>
+      no-timer: <#8b9bb4>No timed reset
+      regen: <#8b9bb4>Regenerating <white><count>
+      size: <#8b9bb4><world> - <white><blocks></white> blocks
+      blocks: Blocks
+      actions: Actions
+      editors: Editors
+      reset: Reset Now
+      enable: Enable
+      disable: Disable
+      teleport: Teleport
+      reset-done: <#7bd88f>Reset started.
+      reset-skipped: <#ef6f6c>The mine can't reset right now.
+      enabled-done: <#7bd88f>Mine enabled.
+      disabled-done: <#ef6f6c>Mine disabled.
+      edit-blocks: Blocks
+      settings: Settings
+      warnings: Warnings
+      reset-rules: Reset Rules
+      requirements: Requirements
+      custom-mining: Custom Mining
+      regeneration: Regeneration
+    blocks:
+      title: <#ffd166><mine> <#8b9bb4>- Blocks
+      subtitle: <#8b9bb4><count> block type(s) in this mine
+      total: <#8b9bb4>Total <white><total>%</white> - Free <white><free>%
+      add: + Add Block
+      list: Composition
+      empty: <#8b9bb4>No blocks yet. Press + Add Block to search for one.
+      row-info: <#8b9bb4><source> - <actions> action(s)
+      removed: <#ef6f6c>Removed <block>.
+    picker:
+      title: <#ffd166>Add Block <#8b9bb4>- <mine>
+      subtitle: <#8b9bb4><count> match(es)
+      all: All
+      results: Results
+      empty: <#8b9bb4>Nothing matches "<query>".
+      row-info: <#8b9bb4><source> - <dark_gray><id>
+      search: Search blocks
+      search-button: Search
+      added: <#8b9bb4>Added
+      clear: Clear
+      from-inventory: From Inventory
+    block-editor:
+      title: <#ffd166><block>
+      subtitle: <#8b9bb4><source> - <dark_gray><id>
+      gone: <#ef6f6c>This block is no longer in the mine.
+      chance: Spawn Chance
+      chance-value: <white><percent>%</white> <#8b9bb4>- <free>% free
+      fill: Fill Free
+      zero: Set 0%
+      set: Set Exact
+      exact: Exact % (0-100)
+      invalid: <#ef6f6c>Type a number from 0 to 100 first.
+      mining: When Mined
+      actions: Actions (<count>)
+      profile: Mining Profile
+      regen: Regeneration
+      spread: Mining Spread
+      simulate: Simulate Drops
+      others: Other Blocks
+      remove: <#ef6f6c>Remove Block
+    settings:
+      title: <#ffd166><mine> <#8b9bb4>- Settings
+      subtitle: <#8b9bb4>Changes save as you click
+      general: General
+      mining: Mining
+      reset: Reset
+      warnings: Warnings
+      warn-seconds: Warn At
+      warn-seconds-description: Seconds before a reset
+      warn-distance: Warn Distance
+      warn-distance-description: Blocks around the mine for Warn Near
+      enabled: Mine Enabled
+      enabled-description: Master switch - disabled mines never reset.
+      teleport: Teleport Players
+      teleport-description: Teleport players out of the mine before a reset.
+      drops: Normal Drops
+      drops-description: Broken blocks drop their vanilla items.
+      pickup: Auto Pickup
+      pickup-description: Drops go straight into the player's inventory.
+      smelt: Auto Smelt
+      smelt-description: Drops are smelted like in a furnace.
+      fortune: Fortune
+      fortune-description: Fortune on the tool multiplies item drops.
+      custom-mining: Custom Mining
+      custom-mining-description: Break time from block Strength and Mining Speed.
+      replace: Replace Mode
+      replace-description: Reset overwrites every block, not just air.
+      physics: Use Physics
+      physics-description: Placed blocks trigger physics updates.
+      regen-only: Regen Only
+      regen-only-description: No time/percent resets; blocks only regenerate.
+      warn-global: Warn Global
+      warn-global-description: Broadcast reset warnings to the whole server.
+      warn-near: Warn Near
+      warn-near-description: Warn only players near the mine.
+    reset-rules:
+      title: <#ffd166><mine> <#8b9bb4>- Reset Rules
+      subtitle: <#8b9bb4>The mine resets when any rule is met
+      time: Timed Reset
+      time-off: <#8b9bb4>No timed reset.
+      time-value: <#8b9bb4>Every <white><every></white> - next in <white><left>
+      percent: Percent Reset
+      percent-off: <#8b9bb4>No percent reset.
+      percent-enabled: Enabled
+      percent-at: Reset At % Left
+      percent-now: Now <percent>% left
+    requirements:
+      title: <#ffd166><mine> <#8b9bb4>- Requirements
+      subtitle: <#8b9bb4>What a player needs to mine here
+      enabled: Enabled
+      not-set: Not set
+      add-more: '<#8b9bb4>Add more:'
+      efficiency: Efficiency
+      efficiency-description: <#8b9bb4>The tool needs at least this Efficiency level.
+      efficiency-level: Minimum Level
+      enchantments: Enchants
+      enchantments-description: <#8b9bb4>The tool needs all of these enchantments.
+      attributes: Attributes
+      attributes-description: <#8b9bb4>The player needs at least these attribute values.
+      attribute-min: <white><value>
+      attribute-custom: Custom attribute key (namespace:key)
+      attribute-add-custom: Add Custom Key
+      attribute-invalid: <#ef6f6c>Use namespace:key with lowercase letters, numbers, _ - . /
+      permission: Permission
+      permission-description: <#8b9bb4>The player needs this permission node.
+      permission-node: '<#8b9bb4>Node: <white><node>'
+      permission-input: Permission node
+      permission-save: Save Node
+      permission-invalid: <#ef6f6c>Type a node without spaces first.
+    spread:
+      title: <#ffd166><block> <#8b9bb4>- Mining Spread
+      subtitle: <#8b9bb4>Vein mining of connected blocks
+      enabled: Mining Spread
+      enabled-description: Tools with Mining Spread also break connected blocks.
+      resistance: Resistance
+      resistance-description: Spread is divided by this.
+      resistance-value: <white><value>
+      compatible: Compatible Blocks
+      compatible-hint: <#8b9bb4>The same block always counts.
+      add: + Add Compatible Block
+      pick-title: <#ffd166>Spreads From <block>
+    regen:
+      title: <#ffd166><mine> <#8b9bb4>- Regeneration
+      subtitle: <#8b9bb4>Blocks that come back one by one
+      status: Status
+      pending: <#8b9bb4>Waiting <white><count></white> block(s)
+      next: <#8b9bb4>Next in <white><time>
+      none: <#8b9bb4>Nothing waiting
+      how: <#8b9bb4>Give a block a Regeneration rule in its block editor.
+      now: Regenerate Now
+      now-done: <#7bd88f>Regenerated <count> block(s).
+      clear: Clear Pending
+      clear-done: <#ef6f6c>Cleared <count> pending block(s).
+      blocks: Block Rules
+    actions:
+      title: <#ffd166><block> <#8b9bb4>- Actions
+      subtitle: <#8b9bb4>What happens when this block is mined
+      list: Actions
+      empty: <#8b9bb4>No actions yet.
+      add-item: + Item Drop
+      add-command: + Command
+      add-economy: + Economy
+      item-summary: <white><amount>x <item>
+      command-summary: <white>/<command>
+      economy-summary: <white>$<amount>
+    action:
+      item-title: <#ffd166>Item Drop
+      command-title: <#ffd166>Command
+      economy-title: <#ffd166>Economy
+      subtitle: <#8b9bb4>When <block> is mined
+      gone: <#ef6f6c>This action no longer exists.
+      remove: <#ef6f6c>Remove Action
+      chance: Chance
+      item: Item
+      item-pick: Change Item
+      item-amount: Amount
+      item-max: Max Amount
+      item-max-description: Random amount between Amount and this.
+      item-fortune: Affected By Fortune
+      item-fortune-description: Fortune / Mining Fortune multiplies this drop.
+      item-silk: Silk Touch Only
+      item-silk-description: Only drops with Silk Touch.
+      item-extra-only: Only As Extra
+      item-extra-only-description: Only rolls as another drop's extra.
+      item-extras: Extra Drops (<count>)
+      command: Command
+      command-now: '<#8b9bb4>Runs: <white>/<command>'
+      command-hint: <dark_gray>e.g. give %player% diamond 1
+      command-console: Run As Console
+      command-console-description: Off = runs as the player.
+      command-input: Command (without /)
+      command-save: Save Command
+      command-empty: <#ef6f6c>Type a command first.
+      command-set: <#7bd88f>Command set to /<command>.
+      command-unknown: '<#ef6f6c>Warning: /<command> is not a registered command.'
+      economy: Amount
+      economy-value: <white>$<amount>
+    profile:
+      title: <#ffd166><block> <#8b9bb4>- Mining Profile
+      source-mine: <#8b9bb4>This mine's own profile
+      source-global-own: <#8b9bb4>Global profile
+      source-global: <#8b9bb4>Using the global profile, edits make a copy for this mine
+      source-none: <#8b9bb4>No profile yet, edits create one
+      custom-off: '<#ffd166>Custom Mining is off in this mine: Strength, Hardness and tool only apply when it is on.'
+      presets: Presets
+      breaking: Breaking
+      strength: Strength
+      strength-description: Higher = slower to break.
+      strength-auto: Auto from the vanilla hardness.
+      value: <white><value>
+      break-time: <#8b9bb4>Breaks in <white><seconds>s</white> with your <tool>
+      auto: Auto
+      unbreakable: Unbreakable
+      hardness: Hardness
+      hardness-description: Breaking Power needed.
+      tool: Best Tool
+      tool-description: Other tools mine slower.
+      any: any
+      none: none
+      rewards: Rewards
+      xp-min: XP Min
+      xp-max: XP Max
+      sound-now: '<#8b9bb4>Break sound: <white><sound>'
+      sound-input: Break sound key (empty = none)
+      sound-save: Save Sound
+      more: More
+      copy: Copy
+      paste: Paste
+      paste-all: Paste To All Blocks
+      delete: <#ef6f6c>Delete Profile
+      copied: <#7bd88f>Profile copied.
+      pasted: <#7bd88f>Profile pasted.
+      pasted-all: <#7bd88f>Pasted to <count> block(s).
+      nothing-copied: <#ef6f6c>Copy a profile first.
+    block-regen:
+      title: <#ffd166><block> <#8b9bb4>- Regeneration
+      subtitle: <#8b9bb4>Mined blocks come back after a while
+      enabled: Regenerate
+      enabled-description: Put a temporary block, then bring a block back.
+      primary: Comes Back As
+      alternate: Alternate Result
+      alternate-description: Sometimes regenerate differently.
+      chance: Alternate Chance
+      result: Result
+      result-description: Block placed back
+      temp: Meanwhile
+      temp-description: Block while waiting
+      seconds: Delay
+      same: Same
+      mix: Mine Mix
+      pick: Pick...
+      pick-result: <#ffd166><block> <#8b9bb4>- comes back as
+      pick-temp: <#ffd166><block> <#8b9bb4>- block while waiting
+    simulator:
+      title: <#ffd166><block> <#8b9bb4>- Drop Simulator
+      subtitle: <#8b9bb4>Mines the block many times with your current stats
+      run: Mine <times>x
+      results: Drops from <times> blocks
+      empty: <#8b9bb4>Nothing dropped.
+      total: <white><total></white> <#8b9bb4>(<average>/block)
+    overview:
+      title: <#ffd166><mine> <#8b9bb4>- Custom Mining
+      subtitle: <#8b9bb4>How each block in this mine is mined
+      apply: '<#8b9bb4>All blocks:'
+      blocks: Blocks
+      summary: <#8b9bb4>Str <white><strength></white> - Hard <white><hardness></white> - <tool> - Regen <regen>
+      no-profile: <#8b9bb4>No profile, vanilla behaviour
+      source-own: ' <#7bd88f>- own'
+      source-global: ' <#8b9bb4>- global'
+      source-none: ''
+      regen-on: 'on'
+      regen-off: 'off'
+    mining-settings:
+      title: <#ffd166>Mining Settings
+      subtitle: <#8b9bb4>Server-wide Custom Mining rules
+      tab-breaking: Breaking
+      tab-drops: Drops
+      tab-spread: Spread
+      tab-modifiers: Modifiers
+      display: Progress Display
+      display-description: Where break progress shows.
+      color: Bossbar Color
+      color-description: Color of the progress bar.
+      range: Crack Range
+      range-description: Who sees cracks.
+      multiple: Multiple Blocks
+      multiple-description: Keep progress on several blocks at once.
+      limit: Block Limit
+      limit-description: Blocks kept at once.
+      reset: Progress Reset
+      reset-description: Seconds until progress fades.
+      swap: Tool Swapping
+      swap-description: Keep progress when switching tools.
+      auto: Auto Strength
+      auto-description: Vanilla hardness x this.
+      fortune: Fortune Mode
+      fortune-description: How Fortune multiplies drops.
+      per-level: Fortune Per Level
+      per-level-description: Mining Fortune per level.
+      divisor: Fortune Divisor
+      divisor-description: Fortune per extra drop.
+      chance: Chance Bonus
+      chance-description: How Drop Chance Bonus applies.
+      telekinesis: Telekinesis XP
+      telekinesis-description: Telekinesis also collects XP.
+      spread: Spread Divisor
+      spread-description: Spread per extra block.
+      cap: Spread Cap
+      cap-description: Most blocks at once.
+      modifier-description: Changes Mining Speed per level.
+      modifier-type: <#8b9bb4>  Type
+      modifier-amount: <#8b9bb4>  Amount
+    global-profiles:
+      title: <#ffd166>Block Profiles
+      subtitle: <#8b9bb4>Used in every mine without its own profile
+      list: Profiles
+      empty: <#8b9bb4>No global profiles yet.
+      add: + Add Profile
+      pick: <#ffd166>New Block Profile
+    tools:
+      title: <#ffd166>Tool Stats
+      subtitle: <#8b9bb4>Default stats per item type
+      list: Tools
+      empty: <#8b9bb4>No tool defaults yet.
+      add-pick: + Add Tool
+      hand: Empty Hand
+      row: <#8b9bb4>Speed <white><speed></white> - Power <white><power></white> - <type>
+    tool:
+      title: <#ffd166><key> <#8b9bb4>- Stats
+      subtitle: <#8b9bb4>Items of this type start with these stats
+      clear: <#ef6f6c>Clear All Stats
+    extras:
+      title: <#ffd166>Extra Drops
+      subtitle: <#8b9bb4>Rolled first; the first hit replaces this drop
+      empty: <#8b9bb4>Add more Item Drop actions to this block first.
+      linked: '<#7bd88f>Linked #<order></#7bd88f> <#8b9bb4>- <percent>%'
+      unlinked: <#8b9bb4>Not linked - <percent>%
+    teleport:
+      title: <#c792ea>Mine Teleport
+      subtitle: <#8b9bb4>Pick a mine to travel to
+      location: <#8b9bb4><world> <white><x> <y> <z>
+      go: Go
+    stats:
+      title: <#ffd166><player>
+      subtitle: <#8b9bb4>From the held tool, gear, enchantments and effects
+      offline: <#ef6f6c><player> is offline.

@@ -60,7 +60,7 @@ public class MiningSettingsGUI extends Menu {
     public void open(Player player) {
         Runnable self = () -> open(player);
         MiningConfig config = services.mining().getConfig();
-        Gui gui = createGui(5, MessageUtils.format(title), () -> services.guiManager().getMainMenuGUI().open(player), null);
+        Gui gui = createGui(5, MessageUtils.format(title), () -> services.guiManager().getMenus().openMainMenu(player), null);
 
         gui.setItem(2, 2, cycleButton(Material.ITEM_FRAME, MessageUtils.format(displayName), MessageUtils.format(displayDescription),
                 BlockProfileGUI.pretty(config.progressDisplay().name()), () -> {

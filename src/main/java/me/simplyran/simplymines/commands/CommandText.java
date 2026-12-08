@@ -55,6 +55,7 @@ public final class CommandText {
         entry("stats", "[player]", "Show mining stats");
         entry("simulate", "[mine] [block] [times] [player]", "Simulate a block's drops");
         entry("regen", "[mine] [now|clear]", "Show, restore or clear waiting regenerations");
+        entry("gui", "[canvas|classic]", "Switch your menus between the Canvas and classic style");
         entry("reload", "[mines|config]", "Reload config, lang and mines");
         entry("version", "", "Show the plugin version and check for updates");
     }

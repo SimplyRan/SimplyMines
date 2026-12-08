@@ -1,18 +1,44 @@
 plugins {
     id 'java'
-    id("xyz.jpenilla.run-paper") version "2.3.1"
-    id "io.github.goooler.shadow" version "8.1.8"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
+    id("com.gradleup.shadow") version "9.6.1"
+}
+
+sourceSets {
+    canvas {
+        compileClasspath += sourceSets.main.output
+    }
+}
+
+jar {
+    archiveClassifier.set("plain")
 }
 
 shadowJar {
+    from(sourceSets.canvas.output)
+    configurations = [project.configurations.runtimeClasspath, project.configurations.canvasRuntimeClasspath]
     relocate("dev.triumphteam.gui", "simplyran.gui")
+    relocate("me.chubbyduck.canvas", "me.simplyran.simplymines.libs.canvas")
+    dependencies {
+        exclude(dependency("net.kyori:.*"))
+        exclude(dependency("com.google.code.gson:.*"))
+        exclude(dependency("org.jetbrains:annotations"))
+        exclude(dependency("org.jspecify:jspecify"))
+    }
     archiveBaseName.set("SimplyMines")
     archiveClassifier.set("")
+    manifest {
+        attributes("paperweight-mappings-namespace": "mojang")
+    }
+}
+
+tasks.named("assemble") {
+    dependsOn(shadowJar)
 }
 
 
 group = 'me.simplyran'
-version = '2.0.0'
+version = '2.1.0'
 
 repositories {
     mavenCentral()
@@ -27,9 +53,9 @@ repositories {
         url = 'https://repo.extendedclip.com/releases/'
     }
 
-    maven { url 'https://jitpack.io' }
+    maven { url = 'https://jitpack.io' }
 
-    maven { url 'https://repo.momirealms.net/releases/' }
+    maven { url = 'https://repo.momirealms.net/releases/' }
 }
 
 dependencies {
@@ -39,6 +65,8 @@ dependencies {
     implementation("dev.triumphteam:triumph-gui:3.1.13") {
         exclude group: "net.kyori"
     }
+
+    compileOnly 'io.netty:netty-transport:4.1.118.Final'
 
     compileOnly 'me.clip:placeholderapi:2.12.3'
 
@@ -59,13 +87,20 @@ dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.30'
     annotationProcessor 'org.projectlombok:lombok:1.18.30'
 
+    canvasCompileOnly("io.papermc.paper:paper-api:26.3.build.248-stable")
+    canvasImplementation("com.github.Chubbyduck1.Canvas:canvas-paper:0.2.1") {
+        exclude group: "net.kyori"
+        exclude group: "com.google.code.gson"
+        exclude group: "org.jetbrains", module: "annotations"
+        exclude group: "org.jspecify", module: "jspecify"
+    }
+
 }
 
 tasks {
     runServer {
         // Configure the Minecraft version for our task.
         // This is the only required configuration besides applying the plugin.
-        // Your plugin's jar (or shadowJar if present) will be used automatically.
         minecraftVersion("1.21.4")
     }
 }
@@ -94,11 +129,16 @@ java {
     }
 }
 
+tasks.named("compileCanvasJava", JavaCompile) {
+    javaCompiler.set(javaToolchains.compilerFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+    options.release.set(25)
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs += ['-Xlint:deprecation', '-Xlint:removal']
 
-    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+    if (name != "compileCanvasJava") {
         options.release.set(targetJavaVersion)
     }
 }
@@ -106,7 +146,7 @@ tasks.withType(JavaCompile).configureEach {
 processResources {
     def props = [version: version]
     inputs.properties props
-    filteringCharset 'UTF-8'
+    filteringCharset = 'UTF-8'
     filesMatching('plugin.yml') {
         expand props
     }

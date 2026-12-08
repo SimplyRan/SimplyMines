@@ -82,7 +82,7 @@ public class TeleportSubCommand implements SubCommand {
         Player player = (Player) sender;
 
         if (args.length < 2) {
-            if (!guiManager.getMineTeleportGUI().open(player)) {
+            if (!guiManager.getMenus().openTeleport(player)) {
                 sender.sendMessage(MessageUtils.format(sender, noTeleportableMines));
             }
             return;

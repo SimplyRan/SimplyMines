@@ -37,7 +37,7 @@ public class MineRegenStatusGUI extends Menu {
     public void open(Player player, BasicMine mine) {
         Runnable self = () -> open(player, mine);
         Gui gui = createGui(3, MessageUtils.format(title, "mine", mine.getName()),
-                () -> services.guiManager().getMineEditorGUI().open(player, mine.getName()),
+                () -> services.guiManager().getMenus().openMineEditor(player, mine.getName()),
                 () -> services.mineManager().saveMineAsync(mine));
 
         long next = services.mining().getRegen().secondsUntilNext(mine);

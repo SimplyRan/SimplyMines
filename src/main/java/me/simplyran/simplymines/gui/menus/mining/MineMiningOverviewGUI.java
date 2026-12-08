@@ -45,7 +45,7 @@ public class MineMiningOverviewGUI extends Menu {
 
     public void open(Player player, BasicMine mine) {
         Runnable self = () -> open(player, mine);
-        Runnable back = () -> services.guiManager().getMineEditorGUI().open(player, mine.getName());
+        Runnable back = () -> services.guiManager().getMenus().openMineEditor(player, mine.getName());
         PaginatedGui gui = createPaginated(6, MessageUtils.format(title, "mine", mine.getName()), back,
                 () -> services.mineManager().saveMineAsync(mine));
 

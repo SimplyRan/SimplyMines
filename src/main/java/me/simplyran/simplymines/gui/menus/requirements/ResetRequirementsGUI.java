@@ -40,7 +40,7 @@ public class ResetRequirementsGUI extends Menu {
 
     public void open(Player player, BasicMine mine) {
         PaginatedGui gui = createPaginated(2, MessageUtils.format(title, "mine", mine.getName()),
-                () -> services.guiManager().getMineEditorGUI().open(player, mine.getName()),
+                () -> services.guiManager().getMenus().openMineEditor(player, mine.getName()),
                 () -> services.mineManager().saveMineAsync(mine));
 
         gui.setItem(2, 9, Btn.of(Material.EMERALD, addRequirement)

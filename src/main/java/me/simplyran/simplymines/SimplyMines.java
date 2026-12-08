@@ -33,11 +33,15 @@ import me.simplyran.simplymines.requirements.reset.impl.TimeResetRequirement;
 import me.simplyran.simplymines.smelting.SmeltRegistry;
 import me.simplyran.simplymines.workload.WorkloadRunnable;
 import net.milkbowl.vault.economy.Economy;
+import me.simplyran.simplymines.objects.BasicMine;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class SimplyMines extends JavaPlugin {
 
@@ -166,6 +170,7 @@ public final class SimplyMines extends JavaPlugin {
         getServer().getScheduler().cancelTask(workloadTaskID);
         getServer().getScheduler().cancelTask(runnableManagerTaskID);
         if (actionBarManager != null) actionBarManager.stop();
+        if (guiManager != null) guiManager.shutdown();
         //Gives every player their normal break speed back and hides progress bars.
         if (miningModule != null) miningModule.stop();
 
@@ -177,7 +182,18 @@ public final class SimplyMines extends JavaPlugin {
 
     private void registerBStats(){
         int pluginId = 32650;
-        new Metrics(this, pluginId);
+        Metrics metrics = new Metrics(this, pluginId);
+        metrics.addCustomChart(new Metrics.SingleLineChart("active_mines",
+                () -> (int) mineManager.getMines().stream().filter(BasicMine::isEnabled).count()));
+        metrics.addCustomChart(new Metrics.SingleLineChart("total_mines", () -> mineManager.getMines().size()));
+        metrics.addCustomChart(new Metrics.SimplePie("texture_plugin", this::texturePlugins));
+    }
+
+    private String texturePlugins() {
+        String plugins = Stream.of("Nexo", "ItemsAdder", "CraftEngine")
+                .filter(name -> getServer().getPluginManager().isPluginEnabled(name))
+                .collect(Collectors.joining(" + "));
+        return plugins.isEmpty() ? "None" : plugins;
     }
 
     private void loadActions(){

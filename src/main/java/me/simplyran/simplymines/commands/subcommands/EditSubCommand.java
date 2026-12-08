@@ -58,7 +58,7 @@ public class EditSubCommand implements SubCommand {
 
         BasicMine mine = mineManager.getMine(mineName);
         if (mine != null) {
-            guiManager.getMineEditorGUI().open(player, mineName);
+            guiManager.getMenus().openMineEditor(player, mineName);
         } else {
             sender.sendMessage(MessageUtils.format(sender, CommandText.MINE_NOT_FOUND, "mine", mineName));
         }

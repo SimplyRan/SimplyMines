@@ -133,3 +133,15 @@ Reloads the config, reloads mines from disk, and clears the workload queue.
 #### Usage: `/sm reload`
 
 #### Permission: `simplymines.reload`
+
+***
+
+## 🎨 Menus
+
+### 🖼️ Menu Style
+
+Switches your own menus between the animated Canvas style and the classic chest menus. Without an argument it toggles. See [Canvas GUI](../integrations/canvas.md).
+
+#### Usage: `/sm gui [canvas|classic]`
+
+#### Permission: `simplymines.gui` (everyone by default)

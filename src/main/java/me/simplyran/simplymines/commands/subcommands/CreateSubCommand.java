@@ -115,7 +115,7 @@ public class CreateSubCommand implements SubCommand {
         mineManager.addMine(basicMine);
         //Persist immediately - a crash before the editor GUI closes must not lose the mine.
         mineManager.saveMineAsync(basicMine);
-        guiManager.getMineEditorGUI().open(player, mineName);
+        guiManager.getMenus().openMineEditor(player, mineName);
 
     }
 }

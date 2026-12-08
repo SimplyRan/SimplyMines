@@ -33,7 +33,7 @@ public class ResetSettingsGUI extends Menu {
 
     public void open(Player player, BasicMine mine) {
         Gui gui = createGui(3, MessageUtils.format(title),
-                () -> services.guiManager().getMineEditorGUI().open(player, mine.getName()),
+                () -> services.guiManager().getMenus().openMineEditor(player, mine.getName()),
                 () -> services.mineManager().saveMineAsync(mine));
 
         gui.setItem(2, 4, Btn.of(Material.CLOCK, resetTimeName)

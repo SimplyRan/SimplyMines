@@ -197,7 +197,7 @@ public class BlockProfileGUI extends Menu {
     }
 
     /** Applies a change to the profile being edited (creating it, from the global one when a mine has none), saves, and redraws. */
-    void edit(@Nullable BasicMine mine, String blockId, Consumer<BlockProfile> change, @Nullable Runnable reopen) {
+    public void edit(@Nullable BasicMine mine, String blockId, Consumer<BlockProfile> change, @Nullable Runnable reopen) {
         MiningModule mining = services.mining();
         BlockProfile profile;
         if (mine != null) {
