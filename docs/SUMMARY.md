@@ -22,6 +22,7 @@
 * [🧱 ItemsAdder](integrations/itemsadder.md)
 * [🧱 Nexo](integrations/nexo.md)
 * [🧱 CraftEngine](integrations/craftengine.md)
+* [🎨 Canvas GUI](integrations/canvas.md)
 
 ## Developer API
 

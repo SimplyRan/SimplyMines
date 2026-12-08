@@ -71,6 +71,7 @@ public class MainCommand implements CommandExecutor {
         subCommands.add(new StatsSubCommand(configManager, guiManager, mining));
         subCommands.add(new SimulateSubCommand(mineManager, configManager, mining));
         subCommands.add(new RegenSubCommand(mineManager, configManager, mining));
+        subCommands.add(new GuiSubCommand(configManager, guiManager));
     }
 
     @Override
@@ -81,7 +82,7 @@ public class MainCommand implements CommandExecutor {
 
         if (args.length == 0) {
             if (sender instanceof Player player && sender.hasPermission("simplymines.admin")) {
-                guiManager.getMainMenuGUI().open(player);
+                guiManager.getMenus().openMainMenu(player);
             } else {
                 sendHelp(sender, label);
             }

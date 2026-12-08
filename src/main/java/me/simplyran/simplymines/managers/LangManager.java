@@ -28,7 +28,9 @@ public class LangManager {
     LangManager(@NotNull SimplyMines plugin, @NotNull ConfigData<String> langKey) {
         this.plugin = plugin;
         this.langKey = langKey;
-        plugin.saveResource("lang/en_us.yml", false);
+        if (!new File(plugin.getDataFolder(), "lang" + File.separator + "en_us.yml").exists()) {
+            plugin.saveResource("lang/en_us.yml", false);
+        }
         reloadLang();
     }
 

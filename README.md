@@ -125,6 +125,19 @@ Full API docs, code samples, and the event reference are in [docs/api/README.md]
 
 ## Changelog
 
+### 2.1.0
+- **Canvas GUI**: every menu has a new animated version drawn with [Canvas](https://github.com/Chubbyduck1/Canvas) inside dialogs: a live mine list, a mine dashboard with a rotating 3D preview built from the mine's real blocks, live timers and % left, dark and light themes. `/sm item` still uses the classic menu
+- Canvas is built in. It turns on by itself on Paper 26.3+ with Java 25+ when ItemsAdder, Nexo or CraftEngine is enabled; anything else keeps the classic chest menus
+- The Canvas glyphs are merged into your texture plugin's resource pack automatically: Nexo picks them up, and SimplyMines runs `/iazip` (ItemsAdder, once it has loaded) or `/ce reload all` (CraftEngine) itself whenever the pack changes
+- Players who decline or fail to download the resource pack get the classic menus, including packs sent before joining (CraftEngine, Nexo)
+- **Block search**: add blocks by searching every vanilla block and every Nexo, ItemsAdder and CraftEngine block, with real block textures as icons. Also used for Mining Spread, regeneration and global profile blocks
+- Pick items straight from your inventory (Change Item, + Item Drop, + Add Tool, From Inventory)
+- New command `/sm gui [canvas|classic]` to switch your own menu style, saved per player (permission `simplymines.gui`, everyone by default)
+- New `canvas-gui` section in `config.yml`: on/off, require loaded pack, theme, refresh rate, focus shader, 3D preview and block icon settings
+- Canvas menu buttons are hidden when the viewer lacks the permission, and every click checks it again
+- New bStats charts: active mines, total mines and texture plugin in use
+- Build: Gradle 9, Shadow 9 and run-paper 3
+
 ### 2.0.0
 - **Custom Mining** (per mine, opt-in): blocks get Strength and Hardness, tools get Mining Speed, Breaking Power and a tool type. Breaking is timed on the server, with a crack animation others see and a progress bar, and each finished break is a normal break so protection, anti-cheat and jobs plugins still apply
 - **Tool stats** on any item (`/sm item` or the Tool Stats menu), with defaults for every vanilla tool in `tools.yml`; armor, off-hand and accessory items can add stats

@@ -5,6 +5,8 @@ import me.simplyran.simplymines.SimplyMines;
 import me.simplyran.simplymines.gui.MenuCommonText;
 import me.simplyran.simplymines.gui.MenuServices;
 import me.simplyran.simplymines.gui.MiningMenuText;
+import me.simplyran.simplymines.gui.frontend.LegacyFrontend;
+import me.simplyran.simplymines.gui.frontend.MenuRouter;
 import me.simplyran.simplymines.gui.menus.mining.*;
 import me.simplyran.simplymines.mining.MiningModule;
 import me.simplyran.simplymines.gui.buttons.ToggleButton;
@@ -59,6 +61,7 @@ public class GuiManager {
     private final DefaultToolsGUI defaultToolsGUI;
     private final ToolStatsGUI toolStatsGUI;
     private final PlayerStatsGUI playerStatsGUI;
+    private final MenuRouter menus;
 
     public GuiManager(ConfigManager configManager, SimplyMines plugin, MineManager mineManager, MiningModule mining) {
         MenuCommonText.register(configManager);
@@ -109,6 +112,13 @@ public class GuiManager {
         this.defaultToolsGUI = new DefaultToolsGUI(services);
         this.toolStatsGUI = new ToolStatsGUI(services);
         this.playerStatsGUI = new PlayerStatsGUI(services);
+
+        this.menus = new MenuRouter(services, new LegacyFrontend(this));
+        this.menus.start();
+    }
+
+    public void shutdown() {
+        menus.shutdown();
     }
 
 }

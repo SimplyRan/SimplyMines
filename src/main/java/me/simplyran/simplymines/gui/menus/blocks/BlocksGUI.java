@@ -44,7 +44,7 @@ public class BlocksGUI extends Menu {
 
     public void open(Player player, BasicMine mine) {
         PaginatedGui gui = createPaginated(6, MessageUtils.format(title),
-                () -> services.guiManager().getMineEditorGUI().open(player, mine.getName()), null);
+                () -> services.guiManager().getMenus().openMineEditor(player, mine.getName()), null);
 
         gui.setDefaultClickAction(event -> {
             if (event.getClick().isShiftClick() && event.isRightClick()

@@ -19,6 +19,40 @@ actionbar:
   # 0 = only while inside the mine. Max 128.
   distance: 0
 
+# Animated menus drawn with Canvas (https://github.com/Chubbyduck1/Canvas) inside dialogs.
+# Only used when ALL of these are true, otherwise the classic chest menus open:
+#   - the server runs Paper 26.3+ on Java 25+ (Canvas is built into SimplyMines)
+#   - ItemsAdder, Nexo or CraftEngine is enabled: the Canvas glyphs are merged into its resource pack
+#     (Nexo picks them up automatically; for ItemsAdder/CraftEngine SimplyMines runs /iazip or /ce reload all itself when the pack changes)
+#   - the player hasn't switched to the classic menus with /sm gui classic
+#   - the player didn't decline or fail to download the resource pack (when require-loaded-pack is true)
+canvas-gui:
+  enabled: true
+  require-loaded-pack: true
+  # dark or light
+  theme: dark
+  # How often open menus redraw live values (timers, % left, the 3D preview), in ticks. 0 = never.
+  refresh-ticks: 20
+  pack:
+    # Hides the white outline dialogs draw around a clicked menu (replaces the core gui shader).
+    focus-shader: true
+  # 3D preview of a mine built from its real blocks.
+  preview:
+    enabled: true
+    # Columns along the longest side (4-16) and layers shown (2-14).
+    resolution: 12
+    max-height: 10
+    # Turns the preview a quarter every N seconds. 0 = only with the arrows.
+    auto-rotate-seconds: 4
+  # Block lists and the block search.
+  icons:
+    # Show real block textures next to block names. Custom blocks use the
+    # texture found in the Nexo / ItemsAdder / CraftEngine generated pack.
+    # false = colored cubes only.
+    block-sprites: true
+    # How many rows a block list page shows (3-12).
+    rows-per-page: 7
+
 # Where mines are stored. Pick ONE backend with 'type', then fill in that
 # backend's own settings section below. Sections for the other backends are
 # ignored, so you can leave them as-is.

@@ -49,21 +49,7 @@ public class EditBlockGUI extends Menu {
     }
 
     private void adjust(Gui gui, String block, BasicMine mine, double delta) {
-        double oldPercent = mine.getPercentage(block);
-        double newPercent;
-
-        if (delta < 0) {
-            newPercent = Math.max(0, oldPercent + delta);
-        } else {
-            double totalWithoutCurrent = mine.getTotalPercentage() - oldPercent;
-            newPercent = oldPercent + delta;
-            if (totalWithoutCurrent + newPercent > 1.0) {
-                newPercent = 1.0 - totalWithoutCurrent;
-            }
-            newPercent = Math.clamp(newPercent, 0, 1);
-        }
-
-        mine.setPercentage(block, newPercent);
+        mine.adjustPercentage(block, delta);
         renderBlockDisplay(gui, block, mine);
         renderAllBlocksLore(gui, mine);
         gui.update();

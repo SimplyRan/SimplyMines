@@ -19,6 +19,7 @@
 | `simplymines.enable` | Re-enable a mine's auto-reset timer (`/sm enable`). |
 | `simplymines.delete` | Permanently delete a mine (`/sm delete`). |
 | `simplymines.reload` | Reload config/mines (`/sm reload`). |
+| `simplymines.gui` | Switch your own menus between Canvas and classic (`/sm gui`). Everyone by default. |
 
 ***
 

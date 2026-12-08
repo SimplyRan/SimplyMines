@@ -358,6 +358,14 @@ public class BasicMine {
         addBlock(block, Math.round(percentage * 10000.0) / 10000.0);
     }
 
+    public double adjustPercentage(@NotNull String block, double delta) {
+        double current = getPercentage(block);
+        double next = Math.max(0, current + delta);
+        if (delta > 0) next = Math.clamp(Math.min(next, 1.0 - (getTotalPercentage() - current)), 0, 1);
+        setPercentage(block, next);
+        return getPercentage(block);
+    }
+
     public double getTotalPercentage() {
         double total = 0;
         for (double i : materials.values()) {

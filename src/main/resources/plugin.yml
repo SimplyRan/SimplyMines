@@ -49,6 +49,7 @@ permissions:
       simplymines.stats.others: true
       simplymines.simulate: true
       simplymines.regen: true
+      simplymines.gui: true
   simplymines.admin:
     description: Opens the mine menus (/sm, /sm edit) and the global mining menus
     default: op
@@ -112,6 +113,9 @@ permissions:
   simplymines.regen:
     description: Restore or clear pending block regenerations (/sm regen)
     default: op
+  simplymines.gui:
+    description: Switch your own menus between the Canvas and classic style (/sm gui)
+    default: true
   sm.use.autopickup:
     description: Drops go straight into the inventory in mines with Auto Pickup enabled
     default: true

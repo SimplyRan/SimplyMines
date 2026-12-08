@@ -83,7 +83,7 @@ public class StatsSubCommand implements SubCommand {
         }
 
         if (sender instanceof Player viewer) {
-            guiManager.getPlayerStatsGUI().open(viewer, target);
+            guiManager.getMenus().openPlayerStats(viewer, target);
             return;
         }
 

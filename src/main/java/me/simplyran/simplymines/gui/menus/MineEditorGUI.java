@@ -66,7 +66,7 @@ public class MineEditorGUI extends Menu {
 
         GuiManager guiManager = services.guiManager();
         Gui gui = createGui(5, MessageUtils.format(title, "mine", mineName),
-                () -> guiManager.getMainMenuGUI().open(player),
+                () -> guiManager.getMenus().openMainMenu(player),
                 () -> services.mineManager().saveMineAsync(mine));
 
         gui.setItem(2, 5, buildInfo(mine, mineName));

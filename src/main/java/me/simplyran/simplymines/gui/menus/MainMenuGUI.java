@@ -94,7 +94,7 @@ public class MainMenuGUI extends Menu {
                     "percent", Numbers.percent(material.getValue()));
         }
 
-        return btn.onClick(event -> services.guiManager().getMineEditorGUI().open(player, mineName)).build();
+        return btn.onClick(event -> services.guiManager().getMenus().openMineEditor(player, mineName)).build();
     }
 
     private String resetTimeLabel(BasicMine mine) {
